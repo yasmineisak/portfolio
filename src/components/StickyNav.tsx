@@ -108,10 +108,10 @@ export default function StickyNav() {
       {/* 1. DESKTOP / LAPTOP NAVBAR (Persistent JellyRadio Dock)    */}
       {/* Kept EXACTLY the same as original for screens >= md (768px)*/}
       {/* ======================================================== */}
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[95vw] pointer-events-auto hidden md:block">
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[95vw] pointer-events-auto hidden md:flex items-center gap-3">
         <nav 
           aria-label={t.nav.ariaLabel}
-          className="p-1.5 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 flex items-center justify-center overflow-x-auto no-scrollbar gap-1.5 sm:gap-2"
+          className="p-1.5 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 flex items-center justify-center overflow-x-auto no-scrollbar"
         >
           <JellyRadio
             items={navItems}
@@ -132,13 +132,10 @@ export default function StickyNav() {
             stiffness={520}
             ariaLabel={t.nav.ariaLabel}
           />
-
-          {/* Subtle Frosted Divider */}
-          <div className="w-[1px] h-6 bg-white/20 shrink-0" />
-
-          {/* Embedded Compact Language Toggle */}
-          <LanguageToggle compact className="shrink-0" />
         </nav>
+
+        {/* Separated Language Toggle Pill */}
+        <LanguageToggle variant="standalone" className="shrink-0" />
       </header>
 
       {/* ======================================================== */}

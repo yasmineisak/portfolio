@@ -108,10 +108,10 @@ export default function StickyNav() {
       {/* 1. DESKTOP / LAPTOP NAVBAR (Persistent JellyRadio Dock)    */}
       {/* Kept EXACTLY the same as original for screens >= md (768px)*/}
       {/* ======================================================== */}
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[95vw] pointer-events-auto hidden md:flex items-center gap-3">
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[95vw] pointer-events-auto hidden md:block">
         <nav 
           aria-label={t.nav.ariaLabel}
-          className="p-1.5 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 flex items-center justify-center overflow-x-auto no-scrollbar"
+          className="p-1.5 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 flex items-center justify-center overflow-x-auto no-scrollbar gap-1.5 sm:gap-2"
         >
           <JellyRadio
             items={navItems}
@@ -133,10 +133,12 @@ export default function StickyNav() {
             ariaLabel={t.nav.ariaLabel}
           />
         </nav>
-
-        {/* Separated Language Toggle Pill */}
-        <LanguageToggle variant="standalone" className="shrink-0" />
       </header>
+
+      {/* Separated Floating Desktop Language Toggle */}
+      <div className="fixed bottom-5 right-5 z-50 pointer-events-auto hidden md:block">
+        <LanguageToggle variant="standalone" />
+      </div>
 
       {/* ======================================================== */}
       {/* 2. MOBILE PHONE NAVBAR (Hamburger format)                */}

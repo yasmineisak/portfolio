@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4d162f" />
+      <stop offset="55%" stop-color="#2e0a1b" />
+      <stop offset="100%" stop-color="#1a050e" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8b4c0" />
+      <stop offset="50%" stop-color="#d78ea0" />
+      <stop offset="100%" stop-color="#8c2d56" />
+    </linearGradient>
+    <linearGradient id="letterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f5d9df" />
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="30%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#e8b4c0" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#e8b4c0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="3" />
+  <rect x="3.5" y="3.5" width="57" height="57" rx="14.5" fill="url(#glowGrad)" />
+
+  <path
+    d="M16.5 16H24.5L32 29L39.5 16H47.5L35.5 35.5V48H28.5V35.5L16.5 16Z"
+    fill="url(#letterGrad)"
+  />
+</svg>

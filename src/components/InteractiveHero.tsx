@@ -271,6 +271,8 @@ export default function InteractiveHero() {
         <div className="hidden md:block w-32" />
 
         <div className="flex items-center gap-2.5">
+          <LanguageToggle variant="standalone" className="shrink-0" />
+
           {/* LinkedIn Profile Button */}
           <a
             href="https://www.linkedin.com/in/yasmine-isakrouhen/"
@@ -292,8 +294,6 @@ export default function InteractiveHero() {
             <Download size={15} />
             <span>{t.hero.cvDownload}</span>
           </a>
-
-          <LanguageToggle variant="standalone" className="shrink-0" />
         </div>
       </header>
 

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, FolderGit2, Briefcase, Cpu, Award, Menu, X, Download, Phone, Mail } from 'lucide-react';
 import JellyRadio, { JellyRadioItemObj } from './JellyRadio';
@@ -23,8 +23,24 @@ export default function StickyNav() {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<string>('about');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [langOffset, setLangOffset] = useState(134);
   const isClicking = useRef(false);
   const clickTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Align fixed desktop language toggle 10px left of the hero LinkedIn + CV buttons
+  useLayoutEffect(() => {
+    const el = document.getElementById('hero-actions-group');
+    if (!el) return;
+    const updateOffset = () => {
+      if (el.offsetWidth > 0) {
+        setLangOffset(el.offsetWidth + 10);
+      }
+    };
+    updateOffset();
+    const observer = new ResizeObserver(updateOffset);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [t.hero.cvDownload]);
 
   const navItems: JellyRadioItemObj[] = useMemo(() => [
     { value: 'about', label: t.nav.about, icon: <User size={14} className="mr-1" /> },
@@ -134,6 +150,15 @@ export default function StickyNav() {
           />
         </nav>
       </header>
+
+      {/* Fixed Desktop Language Toggle — rendered outside Hero isolate so z-50 stays above all sections */}
+      <div className="fixed top-4 inset-x-0 z-50 pointer-events-none hidden md:block">
+        <div className="max-w-7xl mx-auto px-6 flex justify-end">
+          <div className="pointer-events-auto shrink-0" style={{ marginRight: langOffset }}>
+            <LanguageToggle variant="standalone" />
+          </div>
+        </div>
+      </div>
 
       {/* ======================================================== */}
       {/* 2. MOBILE PHONE NAVBAR (Hamburger format)                */}

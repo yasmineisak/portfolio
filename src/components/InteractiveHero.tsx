@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MousePointer, ChevronDown, Download, Sparkles, Mail, Phone, GraduationCap } from 'lucide-react';
 import SpecularButton from './SpecularButton';
-import LanguageToggle from './LanguageToggle';
 import { useLanguage } from '../context/LanguageContext';
 
 function LinkedinIcon({ size = 15, className = "" }: { size?: number; className?: string }) {
@@ -37,9 +36,6 @@ export default function InteractiveHero() {
   const [contextMessage, setContextMessage] = useState<string | null>(null);
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [langOffset, setLangOffset] = useState(134);
-
-  const actionsRef = useRef<HTMLDivElement | null>(null);
 
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const transitTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -61,21 +57,6 @@ export default function InteractiveHero() {
       return newState;
     });
   }, []);
-
-  // Keep fixed desktop language toggle locked 10px left of LinkedIn + CV buttons
-  useLayoutEffect(() => {
-    const el = actionsRef.current;
-    if (!el) return;
-    const updateOffset = () => {
-      if (el.offsetWidth > 0) {
-        setLangOffset(el.offsetWidth + 10);
-      }
-    };
-    updateOffset();
-    const observer = new ResizeObserver(updateOffset);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [t.hero.cvDownload]);
 
   // Preload character frames
   useEffect(() => {
@@ -269,15 +250,6 @@ export default function InteractiveHero() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75vw] max-w-[950px] h-[75vh] max-h-[750px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.95)_0%,rgba(250,237,240,0.8)_35%,rgba(215,142,160,0.35)_65%,transparent_80%)] rounded-full blur-[30px]" />
       </div>
 
-      {/* Fixed Desktop Language Toggle — locked in exact same placement at top & on scroll */}
-      <div className="fixed top-[22px] inset-x-0 z-50 pointer-events-none hidden md:block">
-        <div className="max-w-7xl mx-auto px-6 flex justify-end">
-          <div className="pointer-events-auto shrink-0" style={{ marginRight: langOffset }}>
-            <LanguageToggle variant="standalone" />
-          </div>
-        </div>
-      </div>
-
       {/* TOP NAVIGATION (Area: Minimal navigation and brand name) */}
       <header className="relative z-30 w-full max-w-7xl mx-auto px-6 py-4 sm:py-5 hidden md:flex items-center justify-between">
         <a href="#" className="flex items-center gap-2 group">
@@ -297,7 +269,7 @@ export default function InteractiveHero() {
         {/* Center space reserved for persistent StickyNav with JellyRadio */}
         <div className="hidden md:block w-32" />
 
-        <div ref={actionsRef} className="flex items-center gap-2.5">
+        <div id="hero-actions-group" className="flex items-center gap-2.5">
           {/* LinkedIn Profile Button */}
           <a
             href="https://www.linkedin.com/in/yasmine-isakrouhen/"

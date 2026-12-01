@@ -23,7 +23,6 @@ export default function StickyNav() {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<string>('about');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const isClicking = useRef(false);
   const clickTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -38,7 +37,6 @@ export default function StickyNav() {
   // Robust Scrollspy to detect active section when scrolling
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 75);
       if (isClicking.current) return;
 
       // Bottom-up check to give precedence to deeper sections in view
@@ -136,21 +134,6 @@ export default function StickyNav() {
           />
         </nav>
       </header>
-
-      {/* Sticky Language Toggle while scrolled past hero */}
-      <AnimatePresence>
-        {isScrolled && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="fixed top-[22px] right-4 lg:right-6 z-50 pointer-events-auto hidden md:block"
-          >
-            <LanguageToggle variant="standalone" />
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* ======================================================== */}
       {/* 2. MOBILE PHONE NAVBAR (Hamburger format)                */}

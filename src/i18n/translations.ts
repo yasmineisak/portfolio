@@ -209,7 +209,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       specialtyDesc: "Pipelines de données distribués, Computer Vision & architectures LLM/RAG scalables.",
       specialtySchool: "EMSI Tanger • 2025 - 2027",
       cvDownload: "CV",
-      cvFile: "ISAKROUHEN_Yasmine_CV.pdf",
+      cvFile: "Yasmine_isakrouhen_resume.pdf",
       exploreBtn: "DÉCOUVRIR LE PORTFOLIO",
       quickContact: {
         directBadge: "Direct",
@@ -258,7 +258,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         formatVal: "Stage de Fin d'Études (6 mois) • Présentiel ou Hybride",
         contactBtn: "Me Contacter",
         cvBtn: "CV (PDF)",
-        cvFile: "ISAKROUHEN_Yasmine_CV.pdf",
+        cvFile: "Yasmine_isakrouhen_resume.pdf",
       },
       bento: {
         locLabel: "LOCALISATION",

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MousePointer, ChevronDown, Download, Sparkles, Mail, Phone, GraduationCap } from 'lucide-react';
 import SpecularButton from './SpecularButton';
+import LanguageToggle from './LanguageToggle';
 import { useLanguage } from '../context/LanguageContext';
 
 function LinkedinIcon({ size = 15, className = "" }: { size?: number; className?: string }) {
@@ -291,6 +292,8 @@ export default function InteractiveHero() {
             <Download size={15} />
             <span>{t.hero.cvDownload}</span>
           </a>
+
+          <LanguageToggle variant="standalone" className="shrink-0" />
         </div>
       </header>
 

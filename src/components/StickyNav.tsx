@@ -135,11 +135,6 @@ export default function StickyNav() {
         </nav>
       </header>
 
-      {/* Separated Floating Desktop Language Toggle */}
-      <div className="fixed bottom-5 right-5 z-50 pointer-events-auto hidden md:block">
-        <LanguageToggle variant="standalone" />
-      </div>
-
       {/* ======================================================== */}
       {/* 2. MOBILE PHONE NAVBAR (Hamburger format)                */}
       {/* Displays on screens smaller than md (<768px)             */}

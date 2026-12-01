@@ -20,11 +20,11 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
   const isStandalone = variant === 'standalone';
 
   const containerClasses = isStandalone
-    ? 'rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 p-1.5'
+    ? 'rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-xl border border-white/25 shadow-sm hover:shadow-md p-1'
     : 'rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-xl border border-white/20 shadow-md p-1';
 
   const buttonSizeClasses = isStandalone
-    ? 'h-9 px-3.5 text-xs'
+    ? 'h-7 px-3 text-xs'
     : compact
       ? 'px-2.5 py-0.5 text-[11px]'
       : 'px-3 py-1 text-xs';

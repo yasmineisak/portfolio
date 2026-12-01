@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Globe } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import JellyRadio from './JellyRadio';
 
 interface LanguageToggleProps {
   compact?: boolean;
@@ -11,9 +10,9 @@ interface LanguageToggleProps {
   showIcon?: boolean;
 }
 
-const LANGUAGE_ITEMS = [
-  { value: 'fr', label: 'FR' },
-  { value: 'en', label: 'EN' },
+const LANGUAGES = [
+  { value: 'fr' as const, label: 'FR' },
+  { value: 'en' as const, label: 'EN' },
 ];
 
 export const LanguageToggle: React.FC<LanguageToggleProps> = ({
@@ -27,27 +26,31 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
   if (variant === 'standalone') {
     return (
       <div
-        className={`p-1.5 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 inline-flex items-center justify-center select-none ${className}`}
+        role="radiogroup"
+        aria-label="Sélection de langue / Language selector"
+        className={`p-1 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 inline-flex items-center gap-1 select-none ${className}`}
       >
-        <JellyRadio
-          items={LANGUAGE_ITEMS}
-          value={language}
-          onChange={(val) => setLanguage(val as 'fr' | 'en')}
-          chipColor="rgba(255, 255, 255, 0.12)"
-          activeColor="#ffffff"
-          textColor="#fde2ec"
-          activeTextColor="#661435"
-          size="md"
-          gap={6}
-          radius={20}
-          swell={0.16}
-          barge={4}
-          shrink={0.04}
-          jelly={0.8}
-          bounce={0.22}
-          stiffness={520}
-          ariaLabel="Sélection de langue / Language selector"
-        />
+        {LANGUAGES.map((item) => {
+          const isActive = language === item.value;
+          return (
+            <motion.button
+              key={item.value}
+              type="button"
+              role="radio"
+              aria-checked={isActive}
+              onClick={() => setLanguage(item.value)}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 520, damping: 28 }}
+              className={`h-7 px-2.5 rounded-full text-[11px] font-semibold leading-none inline-flex items-center justify-center cursor-pointer border transition-colors duration-200 ${
+                isActive
+                  ? 'bg-white text-[#661435] border-white/90 shadow-sm font-bold'
+                  : 'bg-white/[0.12] hover:bg-white/[0.22] text-[#fde2ec] border-white/20'
+              }`}
+            >
+              {item.label}
+            </motion.button>
+          );
+        })}
       </div>
     );
   }
@@ -78,33 +81,24 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
           className="pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-full bg-white shadow-sm z-0"
         />
 
-        {/* FR Button */}
-        <button
-          type="button"
-          onClick={() => setLanguage('fr')}
-          aria-pressed={language === 'fr'}
-          className={`relative z-10 rounded-full transition-colors duration-200 flex items-center justify-center cursor-pointer ${buttonSizeClasses} ${
-            language === 'fr'
-              ? 'text-[#4d0f28] font-black'
-              : 'text-roseDust-100/90 hover:text-white font-bold'
-          }`}
-        >
-          <span>FR</span>
-        </button>
-
-        {/* EN Button */}
-        <button
-          type="button"
-          onClick={() => setLanguage('en')}
-          aria-pressed={language === 'en'}
-          className={`relative z-10 rounded-full transition-colors duration-200 flex items-center justify-center cursor-pointer ${buttonSizeClasses} ${
-            language === 'en'
-              ? 'text-[#4d0f28] font-black'
-              : 'text-roseDust-100/90 hover:text-white font-bold'
-          }`}
-        >
-          <span>EN</span>
-        </button>
+        {LANGUAGES.map((item) => {
+          const isActive = language === item.value;
+          return (
+            <button
+              key={item.value}
+              type="button"
+              onClick={() => setLanguage(item.value)}
+              aria-pressed={isActive}
+              className={`relative z-10 rounded-full transition-colors duration-200 flex items-center justify-center cursor-pointer ${buttonSizeClasses} ${
+                isActive
+                  ? 'text-[#4d0f28] font-black'
+                  : 'text-roseDust-100/90 hover:text-white font-bold'
+              }`}
+            >
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

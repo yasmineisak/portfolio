@@ -27,13 +27,13 @@ export default function StickyNav() {
   const isClicking = useRef(false);
   const clickTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Align fixed desktop language toggle 10px left of the hero LinkedIn + CV buttons
+  // Align fixed desktop language toggle 8px left of the hero LinkedIn + CV buttons
   useLayoutEffect(() => {
     const el = document.getElementById('hero-actions-group');
     if (!el) return;
     const updateOffset = () => {
       if (el.offsetWidth > 0) {
-        setLangOffset(el.offsetWidth + 10);
+        setLangOffset(el.offsetWidth + 8);
       }
     };
     updateOffset();
@@ -152,7 +152,7 @@ export default function StickyNav() {
       </header>
 
       {/* Fixed Desktop Language Toggle — rendered outside Hero isolate so z-50 stays above all sections */}
-      <div className="fixed top-4 inset-x-0 z-50 pointer-events-none hidden md:block">
+      <div className="fixed top-[22px] inset-x-0 z-50 pointer-events-none hidden md:block">
         <div className="max-w-7xl mx-auto px-6 flex justify-end">
           <div className="pointer-events-auto shrink-0" style={{ marginRight: langOffset }}>
             <LanguageToggle variant="standalone" />

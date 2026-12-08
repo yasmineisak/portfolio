@@ -27,4 +27,11 @@ dist-ssr
 # Vercel
 .vercel
 
-.vercel
+# Local Portfolio Back Office (excluded from public deployment)
+admin/
+data/
+resources/
+start-admin.bat
+start-admin.ps1
+start-admin.sh
+start-admin-lan.bat

@@ -7,6 +7,8 @@ import {
   Layers,
   Bot,
   FileText,
+  Eye,
+  FileSearch,
   ArrowRight,
   CheckCircle2,
   LucideIcon,
@@ -37,6 +39,16 @@ const PROJECT_CONFIGS = [
     icon: Bot,
     gradient: "from-maroon-600/25 via-maroon-800/10 to-transparent",
     glow: "rgba(140, 45, 86, 0.35)",
+  },
+  {
+    icon: Eye,
+    gradient: "from-rose-500/20 via-maroon-700/10 to-transparent",
+    glow: "rgba(244, 63, 94, 0.3)",
+  },
+  {
+    icon: FileSearch,
+    gradient: "from-roseDust-400/25 via-maroon-800/10 to-transparent",
+    glow: "rgba(215, 142, 160, 0.35)",
   },
   {
     icon: Layers,

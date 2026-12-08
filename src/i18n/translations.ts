@@ -289,7 +289,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     projects: {
       badge: "ARCHITECTURE & INGÉNIERIE LOGICIELLE",
       title: "Projets & Réalisations",
-      countBadge: "3 SYSTÈMES & ARCHITECTURES",
+      countBadge: "5 SYSTÈMES & ARCHITECTURES",
       pipelineHeader: "PIPELINE DE FONCTIONNEMENT & ARCHITECTURE :",
       overviewLabel: "PRÉSENTATION DU PROJET",
       items: [
@@ -331,6 +331,88 @@ export const TRANSLATIONS: Record<Language, Translations> = {
               name: "Services & Monitoring",
               desc: "Exposition d'APIs modulaires conteneurisées et cockpit de suivi analytique des marchés.",
               tech: "Microservices & Docker",
+            },
+          ],
+        },
+        {
+          title: "RoadVision AI",
+          type: "Projet Vision par Ordinateur • 2026",
+          tagline: "Détection, classification & cartographie des dégradations routières",
+          description:
+            "Conception d'un système de vision par ordinateur comparant YOLO (YOLOv8, YOLO11m) et RT-DETR sur le benchmark RDD2022 et un corpus mixte enrichi pour détecter fissures et nids-de-poule (D00, D10, D20, D40), avec moteur d'inférence modulaire et application Streamlit intégrant un indice de diagnostic PCI.",
+          tags: [
+            "YOLO11m",
+            "RT-DETR",
+            "PyTorch",
+            "Ultralytics",
+            "SAHI / TTA",
+            "Streamlit",
+          ],
+          pipeline: [
+            {
+              step: "01",
+              name: "Audit & Corpus Mixte",
+              desc: "Audit de 4 805 images RDD2022 et intégration du corpus Potholes (D40) avec split stratifié 70/15/15.",
+              tech: "RDD2022 & Kaggle",
+            },
+            {
+              step: "02",
+              name: "Duel Architectural",
+              desc: "Entraînement et comparaison rigoureuse de YOLOv8m, RT-DETR-L et du modèle unifié YOLO11m.",
+              tech: "YOLO11m & RT-DETR",
+            },
+            {
+              step: "03",
+              name: "Inférence Adaptative",
+              desc: "Moteur d'inférence autonome (src/inference) avec seuils calibrés D40, TTA/SAHI et sortie JSON.",
+              tech: "PyTorch & SAHI",
+            },
+            {
+              step: "04",
+              name: "Diagnostic & Démo",
+              desc: "Interface Streamlit en 3 onglets : détection en direct, calcul d'indice PCI (0–100) et analyse.",
+              tech: "Streamlit",
+            },
+          ],
+        },
+        {
+          title: "ReqMind AI",
+          type: "Projet TALN / NLP • 2026",
+          tagline: "Analyseur intelligent de spécifications logicielles (SRS) par TALN",
+          description:
+            "Développement d'un système local d'aide à la décision TALN pour auditer les cahiers des charges logiciels : segmentation préservant les offsets, classification FR/NFR, détection d'ambiguïtés, recherche de doublons sémantiques, suivi MLflow et revue humaine interactive.",
+          tags: [
+            "Python",
+            "NLP / Transformers",
+            "Scikit-learn",
+            "Pydantic v2",
+            "MLflow",
+            "Streamlit",
+          ],
+          pipeline: [
+            {
+              step: "01",
+              name: "Ingestion & Segmentation",
+              desc: "Extraction depuis texte, .txt ou .md avec normalisation conservatrice et préservation exacte des offsets.",
+              tech: "Pydantic v2",
+            },
+            {
+              step: "02",
+              name: "Classification FR / NFR",
+              desc: "Séparation Fonctionnel vs Non-Fonctionnel via modèles classiques, embeddings et suivi MLflow.",
+              tech: "Scikit-learn & MLflow",
+            },
+            {
+              step: "03",
+              name: "Ambiguïtés & Doublons",
+              desc: "Surlignage des termes vagues, classement des doublons par similarité cosinus et alertes de contradiction.",
+              tech: "Transformers & Cosine",
+            },
+            {
+              step: "04",
+              name: "Revue Humaine & Export",
+              desc: "Cockpit Streamlit avec validation humaine non destructive et export traçable en JSON et CSV.",
+              tech: "Streamlit & JSON/CSV",
             },
           ],
         },
@@ -706,7 +788,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     projects: {
       badge: "ARCHITECTURE & SOFTWARE ENGINEERING",
       title: "Projects & Achievements",
-      countBadge: "3 SYSTEMS & ARCHITECTURES",
+      countBadge: "5 SYSTEMS & ARCHITECTURES",
       pipelineHeader: "OPERATIONAL PIPELINE & ARCHITECTURE:",
       overviewLabel: "PROJECT OVERVIEW",
       items: [
@@ -748,6 +830,88 @@ export const TRANSLATIONS: Record<Language, Translations> = {
               name: "Services & Monitoring",
               desc: "Exposition of modular containerized APIs and market analytic tracking dashboard.",
               tech: "Microservices & Docker",
+            },
+          ],
+        },
+        {
+          title: "RoadVision AI",
+          type: "Computer Vision Project • 2026",
+          tagline: "Intelligent Road Damage Detection, Classification & Mapping",
+          description:
+            "Design of a computer vision system benchmarking YOLO (YOLOv8, YOLO11m) and RT-DETR on RDD2022 and an enriched mixed corpus to detect road cracks and potholes (D00, D10, D20, D40), featuring a modular inference engine and a Streamlit app with civil-engineering PCI scoring.",
+          tags: [
+            "YOLO11m",
+            "RT-DETR",
+            "PyTorch",
+            "Ultralytics",
+            "SAHI / TTA",
+            "Streamlit",
+          ],
+          pipeline: [
+            {
+              step: "01",
+              name: "Audit & Mixed Corpus",
+              desc: "Audit of 4,805 RDD2022 images and integration of the Kaggle Potholes corpus (D40) with a 70/15/15 stratified split.",
+              tech: "RDD2022 & Kaggle",
+            },
+            {
+              step: "02",
+              name: "Architecture Benchmark",
+              desc: "Rigorous training and comparison of YOLOv8m, RT-DETR-L, and the unified YOLO11m model.",
+              tech: "YOLO11m & RT-DETR",
+            },
+            {
+              step: "03",
+              name: "Adaptive Inference",
+              desc: "Standalone inference engine (src/inference) with calibrated D40 thresholds, TTA/SAHI, and JSON output.",
+              tech: "PyTorch & SAHI",
+            },
+            {
+              step: "04",
+              name: "PCI Diagnostic & Demo",
+              desc: "3-tab Streamlit interface: live damage detection, civil-engineering PCI index (0–100), and analytics.",
+              tech: "Streamlit",
+            },
+          ],
+        },
+        {
+          title: "ReqMind AI",
+          type: "NLP Academic Project • 2026",
+          tagline: "Intelligent Software Requirements (SRS) Analyzer using NLP",
+          description:
+            "Development of a local NLP decision-support system to audit software requirement specifications (SRS): offset-preserving segmentation, FR/NFR classification, ambiguity highlighting, semantic duplicate ranking, MLflow experiment tracking, and human-in-the-loop review.",
+          tags: [
+            "Python",
+            "NLP / Transformers",
+            "Scikit-learn",
+            "Pydantic v2",
+            "MLflow",
+            "Streamlit",
+          ],
+          pipeline: [
+            {
+              step: "01",
+              name: "Ingestion & Segmentation",
+              desc: "Document ingestion (.txt/.md) with conservative normalization and exact character-offset preservation.",
+              tech: "Pydantic v2",
+            },
+            {
+              step: "02",
+              name: "FR / NFR Classification",
+              desc: "Functional vs. Non-Functional classification using classical baselines, embeddings, and MLflow tracking.",
+              tech: "Scikit-learn & MLflow",
+            },
+            {
+              step: "03",
+              name: "Ambiguity & Duplicates",
+              desc: "Vague-word span highlighting, cosine-similarity duplicate ranking, and contradiction warnings.",
+              tech: "Transformers & Cosine",
+            },
+            {
+              step: "04",
+              name: "Human Review & Export",
+              desc: "Streamlit review interface with non-destructive human overrides and traceable JSON/CSV export.",
+              tech: "Streamlit & JSON/CSV",
             },
           ],
         },

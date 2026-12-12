@@ -6,13 +6,11 @@ import {
   BarChart3,
   Code2,
   Server,
-  Award,
   Sparkles,
-  CheckCircle2,
-  ExternalLink,
   LucideIcon,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import Certifications from './Certifications';
 
 const SKILL_ICONS: LucideIcon[] = [Brain, Activity, BarChart3, Code2, Server];
 
@@ -94,97 +92,7 @@ export default function Skills() {
       </div>
 
       {/* Certifications kept aside in a dedicated block under the skills */}
-      <motion.div
-        id="certifications"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2, duration: 0.6 }}
-        className="mt-20 scroll-mt-28"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 backdrop-blur-md border border-white text-maroon-800 text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
-              <Award size={13} className="text-maroon-600" />
-              <span>{t.certifications.badge}</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-black text-white flex items-center gap-4 tracking-tight">
-              <div className="p-3 bg-white/90 backdrop-blur-xl rounded-2xl border border-white shadow-md flex items-center justify-center">
-                <Award className="text-maroon-700" size={32} />
-              </div>
-              <span>{t.certifications.title}</span>
-            </h2>
-          </div>
-          <span className="text-xs uppercase tracking-widest text-roseDust-200 font-semibold px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 w-fit">
-            {t.certifications.countBadge}
-          </span>
-        </div>
-
-        {/* 5 Horizontal Certification Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
-          {t.certifications.items.map((cert, idx) => (
-            <motion.div
-              key={idx}
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.2 }}
-              className="glass-card-interactive p-5 rounded-2xl flex flex-col justify-between group shadow-sm hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-roseDust-100 text-maroon-800 border border-roseDust-200/80">
-                    {cert.badge}
-                  </span>
-                  <span className="text-xs font-extrabold text-maroon-700">
-                    {cert.year}
-                  </span>
-                </div>
-
-                {cert.url ? (
-                  <a
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block group/link"
-                  >
-                    <h4 className="text-sm font-bold text-slate-900 group-hover/link:text-maroon-700 transition-colors mb-1.5 leading-snug flex items-start justify-between gap-1.5">
-                      <span>{cert.title}</span>
-                      <ExternalLink size={13} className="text-maroon-600 opacity-60 group-hover/link:opacity-100 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all flex-shrink-0 mt-0.5" />
-                    </h4>
-                  </a>
-                ) : (
-                  <h4 className="text-sm font-bold text-slate-900 mb-1.5 leading-snug">
-                    {cert.title}
-                  </h4>
-                )}
-
-                <p className="text-xs font-semibold text-maroon-600">
-                  {cert.issuer}
-                </p>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-roseDust-200/50 flex items-center justify-between text-[11px] font-semibold">
-                {cert.url ? (
-                  <a
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-maroon-700 hover:text-maroon-900 font-bold transition-colors group/verif"
-                  >
-                    <CheckCircle2 size={13} className="text-emerald-600" />
-                    <span>{t.certifications.verifyLink}</span>
-                    <ExternalLink size={11} className="opacity-70 group-hover/verif:opacity-100 transition-opacity" />
-                  </a>
-                ) : (
-                  <div className="flex items-center gap-1.5 text-slate-500">
-                    <CheckCircle2 size={13} className="text-emerald-600" />
-                    <span>{t.certifications.verifiedBadge}</span>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+      <Certifications />
     </section>
   );
 }

@@ -31,6 +31,7 @@ dist-ssr
 admin/
 data/
 resources/
+coursera/
 start-admin.bat
 start-admin.ps1
 start-admin.sh

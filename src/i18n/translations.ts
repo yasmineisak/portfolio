@@ -773,7 +773,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       "roleDesc": "Tanger, Maroc • Élève Ingénieure Big Data & IA",
       "pfeBadge": "PFE 2027 Disponible",
       "contactBtn": "Me Contacter",
-      "copyright": "© 2026 Yasmine Isakrouhen • Tous droits réservés",
+      "copyright": "© 2026 Yasmine Isakrouhen",
       "schoolTag": "EMSI Tanger • Big Data & IA 2025-2027"
     },
     "contact": {
@@ -1369,7 +1369,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       "roleDesc": "Tangier, Morocco • Big Data & AI Engineering Student",
       "pfeBadge": "PFE 2027 Available",
       "contactBtn": "Contact Me",
-      "copyright": "© 2026 Yasmine Isakrouhen • All rights reserved",
+      "copyright": "© 2026 Yasmine Isakrouhen",
       "schoolTag": "EMSI Tangier • Big Data & AI 2025-2027"
     },
     "contact": {

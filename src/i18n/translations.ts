@@ -307,7 +307,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "title": "AutoML Agentic Platform",
           "type": "Projet de Fin d’Année (PFA) • 2026",
           "tagline": "Plateforme AutoML conversationnelle, workflow visuel DAG & MLOps sans fuite de données",
-          "description": "Conception d’une plateforme AutoML modulaire combinant un assistant IA agentique, un éditeur visuel de workflows (WorkflowSpec à 8 types de nœuds) et un moteur d’exécution MLOps. L’architecture sépare ingestion/profilage (E1), entraînement/tuning et registre MLflow (E2), planification LLM avec politique d’approbation sécurisée (E3) et orchestration DAG (E4), en garantissant l’absence de fuite de données par construction.",
+          "description": "Conception d’une plateforme AutoML modulaire combinant un assistant IA agentique, un éditeur visuel de workflows (WorkflowSpec à 8 types de nœuds) et un moteur d’exécution MLOps. L’architecture sépare ingestion/profilage, entraînement/tuning et registre MLflow, planification LLM avec politique d’approbation sécurisée et orchestration DAG, en garantissant l’absence de fuite de données par construction.",
           "tags": [
             "Python",
             "Agentic AI",
@@ -899,7 +899,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "title": "AutoML Agentic Platform",
           "type": "End-of-Year Project (PFA) • 2026",
           "tagline": "Conversational AutoML platform, visual DAG workflow & leakage-free MLOps",
-          "description": "Design of a modular AutoML platform combining an agentic AI assistant, a visual workflow editor (WorkflowSpec with 8 node types), and an MLOps execution engine. The architecture separates data ingestion/profiling (E1), model training/tuning and MLflow registry (E2), LLM planning with server-side approval policies (E3), and DAG orchestration (E4), enforcing zero data leakage by construction via deterministic splits and fold-isolated fitting.",
+          "description": "Design of a modular AutoML platform combining an agentic AI assistant, a visual workflow editor (WorkflowSpec with 8 node types), and an MLOps execution engine. The architecture separates data ingestion/profiling, model training/tuning and MLflow registry, LLM planning with server-side approval policies, and DAG orchestration, enforcing zero data leakage by construction via deterministic splits and fold-isolated fitting.",
           "tags": [
             "Python",
             "Agentic AI",

@@ -154,11 +154,20 @@ export interface Translations {
     countBadge: string;
     verifyLink: string;
     verifiedBadge: string;
+    issuerLabel: string;
+    platformLabel: string;
+    trackLabel: string;
+    dateLabel: string;
+    prevLabel: string;
+    nextLabel: string;
     items: Array<{
       title: string;
       issuer: string;
+      platform: string;
+      track: string;
       year: string;
       badge: string;
+      image?: string;
       url?: string;
     }>;
   };
@@ -633,41 +642,81 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "certifications": {
       "badge": "ACCRÉDITATIONS & VALIDATIONS INTERNATIONALES",
       "title": "Certifications & Accréditations",
-      "countBadge": "5 CERTIFICATIONS OBTENUES",
+      "countBadge": "7 CERTIFICATIONS OBTENUES",
       "verifyLink": "Vérifier le certificat",
       "verifiedBadge": "Certification Validée",
+      "issuerLabel": "ÉMETTEUR",
+      "platformLabel": "PLATEFORME",
+      "trackLabel": "DOMAINE",
+      "dateLabel": "DATE",
+      "prevLabel": "Certificat précédent",
+      "nextLabel": "Certificat suivant",
       "items": [
         {
           "title": "Agile Project Management",
           "issuer": "Google",
-          "year": "2026",
+          "platform": "Coursera",
+          "track": "Gestion de Projet Agile",
+          "year": "Avr 2026",
           "badge": "Industriel",
-          "url": "https://coursera.org/share/de9c8a7fdd1f0fe61e7649b2c6088b38"
+          "image": "certificates/BDHFH3FB1Z00.png",
+          "url": "https://coursera.org/verify/BDHFH3FB1Z00"
         },
         {
           "title": "Introduction to Big Data",
           "issuer": "UC San Diego",
-          "year": "2026",
+          "platform": "Coursera",
+          "track": "Big Data & Systèmes Distribués",
+          "year": "Avr 2026",
           "badge": "Académique",
-          "url": "https://coursera.org/share/74e606272a8b2a02e362b81a962a49ad"
+          "image": "certificates/BZ29049PPA3J.png",
+          "url": "https://coursera.org/verify/BZ29049PPA3J"
+        },
+        {
+          "title": "Building Generative AI-Powered Applications with Python",
+          "issuer": "IBM",
+          "platform": "Coursera",
+          "track": "IA Générative & Python",
+          "year": "Nov 2026",
+          "badge": "IA Générative",
+          "image": "certificates/DBRDP6X60MEA.png",
+          "url": "https://coursera.org/verify/DBRDP6X60MEA"
         },
         {
           "title": "Machine Learning with Python",
           "issuer": "IBM",
-          "year": "2026",
+          "platform": "Coursera",
+          "track": "Machine Learning",
+          "year": "Nov 2025",
           "badge": "Spécialisation",
-          "url": "https://coursera.org/share/ea5cc945df9fab563eb9bc9de3089eb9"
+          "image": "certificates/NVZY5WNT93E5.png",
+          "url": "https://coursera.org/verify/NVZY5WNT93E5"
         },
         {
-          "title": "Applications alimentées par l'IA générative avec Python",
+          "title": "Introduction to NoSQL Databases",
           "issuer": "IBM",
-          "year": "2026",
-          "badge": "Validée",
-          "url": "https://www.coursera.org/account/accomplishments/verify/DBRDP6X60MEA"
+          "platform": "Coursera",
+          "track": "Bases de Données NoSQL",
+          "year": "Nov 2025",
+          "badge": "Data Engineering",
+          "image": "certificates/SNUBFUJFKLQT.png",
+          "url": "https://coursera.org/verify/SNUBFUJFKLQT"
+        },
+        {
+          "title": "Introduction to Machine Learning",
+          "issuer": "Duke University",
+          "platform": "Coursera",
+          "track": "Fondamentaux ML & IA",
+          "year": "Nov 2025",
+          "badge": "Académique",
+          "image": "certificates/Z84Y23S90RPY.png",
+          "url": "https://coursera.org/verify/Z84Y23S90RPY"
         },
         {
           "title": "Maîtrise de la Langue Anglaise",
           "issuer": "American Language Center",
+          "platform": "ALC Tanger",
+          "track": "Communication Professionnelle",
           "year": "2024",
           "badge": "C1 Avancé"
         }
@@ -1142,41 +1191,81 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "certifications": {
       "badge": "INTERNATIONAL ACCREDITATIONS & VALIDATIONS",
       "title": "Certifications & Accreditations",
-      "countBadge": "5 CERTIFICATIONS EARNED",
-      "verifyLink": "Verify certificate",
+      "countBadge": "7 CERTIFICATIONS EARNED",
+      "verifyLink": "Verify credential",
       "verifiedBadge": "Certified & Verified",
+      "issuerLabel": "ISSUER",
+      "platformLabel": "PLATFORM",
+      "trackLabel": "TRACK",
+      "dateLabel": "ISSUED",
+      "prevLabel": "Previous certificate",
+      "nextLabel": "Next certificate",
       "items": [
         {
           "title": "Agile Project Management",
           "issuer": "Google",
-          "year": "2026",
+          "platform": "Coursera",
+          "track": "Agile & Product Delivery",
+          "year": "Apr 2026",
           "badge": "Industry",
-          "url": "https://coursera.org/share/de9c8a7fdd1f0fe61e7649b2c6088b38"
+          "image": "certificates/BDHFH3FB1Z00.png",
+          "url": "https://coursera.org/verify/BDHFH3FB1Z00"
         },
         {
           "title": "Introduction to Big Data",
           "issuer": "UC San Diego",
-          "year": "2026",
+          "platform": "Coursera",
+          "track": "Big Data & Distributed Systems",
+          "year": "Apr 2026",
           "badge": "Academic",
-          "url": "https://coursera.org/share/74e606272a8b2a02e362b81a962a49ad"
+          "image": "certificates/BZ29049PPA3J.png",
+          "url": "https://coursera.org/verify/BZ29049PPA3J"
+        },
+        {
+          "title": "Building Generative AI-Powered Applications with Python",
+          "issuer": "IBM",
+          "platform": "Coursera",
+          "track": "Generative AI & Python",
+          "year": "Nov 2026",
+          "badge": "Generative AI",
+          "image": "certificates/DBRDP6X60MEA.png",
+          "url": "https://coursera.org/verify/DBRDP6X60MEA"
         },
         {
           "title": "Machine Learning with Python",
           "issuer": "IBM",
-          "year": "2026",
+          "platform": "Coursera",
+          "track": "Machine Learning",
+          "year": "Nov 2025",
           "badge": "Specialization",
-          "url": "https://coursera.org/share/ea5cc945df9fab563eb9bc9de3089eb9"
+          "image": "certificates/NVZY5WNT93E5.png",
+          "url": "https://coursera.org/verify/NVZY5WNT93E5"
         },
         {
-          "title": "Generative AI-Powered Applications with Python",
+          "title": "Introduction to NoSQL Databases",
           "issuer": "IBM",
-          "year": "2026",
-          "badge": "Verified",
-          "url": "https://www.coursera.org/account/accomplishments/verify/DBRDP6X60MEA"
+          "platform": "Coursera",
+          "track": "NoSQL & Data Engineering",
+          "year": "Nov 2025",
+          "badge": "Data Engineering",
+          "image": "certificates/SNUBFUJFKLQT.png",
+          "url": "https://coursera.org/verify/SNUBFUJFKLQT"
+        },
+        {
+          "title": "Introduction to Machine Learning",
+          "issuer": "Duke University",
+          "platform": "Coursera",
+          "track": "ML & AI Foundations",
+          "year": "Nov 2025",
+          "badge": "Academic",
+          "image": "certificates/Z84Y23S90RPY.png",
+          "url": "https://coursera.org/verify/Z84Y23S90RPY"
         },
         {
           "title": "English Language Proficiency",
           "issuer": "American Language Center",
+          "platform": "ALC Tangier",
+          "track": "Professional Communication",
           "year": "2024",
           "badge": "C1 Advanced"
         }

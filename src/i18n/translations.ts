@@ -717,7 +717,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "issuer": "American Language Center",
           "platform": "ALC Tangier",
           "track": "Communication Professionnelle",
-          "year": "2024",
+          "year": "2025",
           "badge": "C1 Avancé",
           "image": "certificates/american-language-center-english-language-proficiency.png"
         }
@@ -1267,7 +1267,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "issuer": "American Language Center",
           "platform": "ALC Tangier",
           "track": "Professional Communication",
-          "year": "2024",
+          "year": "2025",
           "badge": "C1 Advanced",
           "image": "certificates/american-language-center-english-language-proficiency.png"
         }

@@ -6,88 +6,8 @@ import {
   ArrowRight,
   ExternalLink,
   CheckCircle2,
-  ShieldCheck,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-
-interface CertificateItem {
-  title: string;
-  issuer: string;
-  platform: string;
-  track: string;
-  year: string;
-  badge: string;
-  image?: string;
-  url?: string;
-}
-
-function CertificateFallback({
-  cert,
-  compact = false,
-}: {
-  cert: CertificateItem;
-  compact?: boolean;
-}) {
-  return (
-    <div
-      className={`w-full aspect-[1584/1224] bg-gradient-to-br from-[#fdfbf7] via-[#f8f4ee] to-[#f1ebe2] text-slate-900 flex flex-col justify-between relative overflow-hidden select-none ${
-        compact ? 'p-2' : 'p-6 sm:p-10'
-      }`}
-    >
-      {/* Subtle geometric border */}
-      <div
-        className={`absolute inset-0 border-maroon-900/20 pointer-events-none ${
-          compact ? 'm-1 border' : 'm-3 sm:m-4 border-2'
-        }`}
-      />
-      <div
-        className={`w-full bg-maroon-900 text-roseDust-100 flex items-center justify-between ${
-          compact ? 'px-1.5 py-0.5 text-[5px]' : 'px-4 py-2 text-xs'
-        } font-bold tracking-widest uppercase`}
-      >
-        <span className="truncate">{cert.issuer}</span>
-        {!compact && <span className="text-roseDust-300">{cert.badge}</span>}
-      </div>
-
-      <div className="text-center px-2 my-auto">
-        {!compact && (
-          <p className="text-[11px] uppercase tracking-[0.2em] text-slate-500 mb-1.5">
-            Certificate of Achievement
-          </p>
-        )}
-        {!compact && (
-          <p className="text-base sm:text-lg font-bold text-maroon-900 mb-2">
-            Yasmine Isakrouhen
-          </p>
-        )}
-        <p
-          className={`font-serif font-bold text-slate-900 leading-snug ${
-            compact ? 'text-[7px] line-clamp-2' : 'text-lg sm:text-2xl max-w-md mx-auto'
-          }`}
-        >
-          {cert.title}
-        </p>
-        {!compact && (
-          <p className="text-xs text-slate-600 mt-3">
-            {cert.platform} • {cert.year}
-          </p>
-        )}
-      </div>
-
-      <div
-        className={`flex items-center justify-between border-t border-slate-300/80 ${
-          compact ? 'pt-1 text-[4px]' : 'pt-3 text-[11px]'
-        } text-slate-500`}
-      >
-        <span className="truncate">{cert.track}</span>
-        <span className="inline-flex items-center gap-1 text-maroon-800 font-semibold">
-          <ShieldCheck size={compact ? 6 : 14} />
-          {!compact && 'Verified'}
-        </span>
-      </div>
-    </div>
-  );
-}
 
 export default function Certifications() {
   const { t } = useLanguage();
@@ -97,6 +17,7 @@ export default function Certifications() {
   const safeIndex = activeIndex < items.length ? activeIndex : 0;
   const activeCert = items[safeIndex];
   const total = items.length;
+  const hasImage = Boolean(activeCert.image);
 
   const formatIndex = (idx: number) => String(idx + 1).padStart(2, '0');
 
@@ -148,41 +69,42 @@ export default function Certifications() {
         </span>
       </div>
 
-      {/* Main Showcase: Certificate Stage + Metadata Card */}
+      {/* Main Showcase: Certificate Stage (when image exists) + Metadata Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* Left: Dotted-grid Certificate Stage */}
-        <div
-          className="lg:col-span-7 relative rounded-2xl border border-roseDust-300/20 bg-[#14040b]/95 overflow-hidden flex items-center justify-center p-5 sm:p-8 min-h-[290px] sm:min-h-[390px] shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
-          style={{
-            backgroundImage:
-              'radial-gradient(rgba(232, 180, 192, 0.14) 1px, transparent 1px)',
-            backgroundSize: '18px 18px',
-          }}
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={safeIndex}
-              initial={{ opacity: 0, scale: 0.97, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: -8 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="w-full max-w-[540px] rounded-sm overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/20 bg-white"
-            >
-              {activeCert.image ? (
+        {hasImage && (
+          <div
+            className="lg:col-span-7 relative rounded-2xl border border-roseDust-300/20 bg-[#14040b]/95 overflow-hidden flex items-center justify-center p-5 sm:p-8 min-h-[290px] sm:min-h-[390px] shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(232, 180, 192, 0.14) 1px, transparent 1px)',
+              backgroundSize: '18px 18px',
+            }}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={safeIndex}
+                initial={{ opacity: 0, scale: 0.97, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97, y: -8 }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="w-full max-w-[540px] rounded-sm overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/20 bg-white"
+              >
                 <img
                   src={`${import.meta.env.BASE_URL}${activeCert.image}`}
                   alt={`${activeCert.title} — ${activeCert.issuer}`}
                   className="w-full h-auto block object-contain"
                 />
-              ) : (
-                <CertificateFallback cert={activeCert} />
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        )}
 
-        {/* Right: Metadata & Navigation Panel */}
-        <div className="lg:col-span-5 rounded-2xl border border-roseDust-300/20 bg-[#1a060f]/95 backdrop-blur-xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+        {/* Metadata & Navigation Panel */}
+        <div
+          className={`${
+            hasImage ? 'lg:col-span-5' : 'lg:col-span-12'
+          } rounded-2xl border border-roseDust-300/20 bg-[#1a060f]/95 backdrop-blur-xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.45)]`}
+        >
           <div>
             {/* Counter */}
             <div className="font-mono text-xs tracking-widest text-roseDust-300/60 mb-4">
@@ -297,23 +219,23 @@ export default function Certifications() {
               type="button"
               onClick={() => setActiveIndex(idx)}
               className={`group text-left rounded-xl p-2.5 border transition-all duration-200 flex flex-col ${
+                cert.image ? 'justify-start' : 'justify-center'
+              } ${
                 isActive
                   ? 'bg-[#2a0b19] border-roseDust-300/80 ring-1 ring-roseDust-300/40 shadow-[0_0_24px_rgba(232,180,192,0.2)]'
                   : 'bg-[#14040b]/80 border-white/10 hover:border-roseDust-300/40 hover:bg-[#1f0812]'
               }`}
             >
-              <div className="w-full aspect-[1584/1224] rounded-md overflow-hidden bg-white/5 border border-white/10 mb-2.5">
-                {cert.image ? (
+              {cert.image && (
+                <div className="w-full aspect-[1584/1224] rounded-md overflow-hidden bg-white/5 border border-white/10 mb-2.5">
                   <img
                     src={`${import.meta.env.BASE_URL}${cert.image}`}
                     alt={cert.title}
                     loading="lazy"
                     className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
-                ) : (
-                  <CertificateFallback cert={cert} compact />
-                )}
-              </div>
+                </div>
+              )}
 
               <div className="flex items-start gap-1.5 min-w-0">
                 <span
@@ -324,7 +246,9 @@ export default function Certifications() {
                   {formatIndex(idx)}
                 </span>
                 <span
-                  className={`text-[11px] leading-snug line-clamp-2 ${
+                  className={`text-[11px] leading-snug ${
+                    cert.image ? 'line-clamp-2' : 'line-clamp-4'
+                  } ${
                     isActive ? 'text-white font-semibold' : 'text-slate-300 group-hover:text-white'
                   }`}
                 >

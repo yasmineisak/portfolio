@@ -28,7 +28,7 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
       <div
         role="radiogroup"
         aria-label="Sélection de langue / Language selector"
-        className={`p-1 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 inline-flex items-center gap-1 select-none ${className}`}
+        className={`h-[36px] p-[3px] rounded-[20px] bg-white/[0.12] border border-white/20 shadow-[0_2px_8px_rgba(0,0,0,0.08)] inline-flex items-center gap-1 select-none shrink-0 ${className}`}
       >
         {LANGUAGES.map((item) => {
           const isActive = language === item.value;
@@ -41,10 +41,10 @@ export const LanguageToggle: React.FC<LanguageToggleProps> = ({
               onClick={() => setLanguage(item.value)}
               whileTap={{ scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 520, damping: 28 }}
-              className={`h-7 px-2.5 rounded-full text-[11px] font-semibold leading-none inline-flex items-center justify-center cursor-pointer border transition-colors duration-200 ${
+              className={`h-[28px] px-3 rounded-[16px] text-[12px] font-semibold leading-none inline-flex items-center justify-center cursor-pointer transition-colors duration-200 ${
                 isActive
-                  ? 'bg-white text-[#661435] border-white/90 shadow-sm font-bold'
-                  : 'bg-white/[0.12] hover:bg-white/[0.22] text-[#fde2ec] border-white/20'
+                  ? 'bg-white text-[#661435] shadow-sm font-bold'
+                  : 'bg-transparent hover:bg-white/[0.14] text-[#fde2ec]'
               }`}
             >
               {item.label}

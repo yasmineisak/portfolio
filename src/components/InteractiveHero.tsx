@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MousePointer, ChevronDown, Download, Sparkles, Mail, Phone, GraduationCap } from 'lucide-react';
+import { MousePointer, ChevronDown, Sparkles, Mail, Phone, GraduationCap } from 'lucide-react';
 import SpecularButton from './SpecularButton';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -266,32 +266,8 @@ export default function InteractiveHero() {
           </div>
         </a>
 
-        {/* Center space reserved for persistent StickyNav with JellyRadio */}
-        <div className="hidden md:block w-32" />
-
-        <div id="hero-actions-group" className="flex items-center gap-2.5">
-          {/* LinkedIn Profile Button */}
-          <a
-            href="https://www.linkedin.com/in/yasmine-isakrouhen/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="LinkedIn Profile"
-            className="flex items-center justify-center w-9 h-9 rounded-full bg-white/80 hover:bg-white text-[#0A66C2] border border-white shadow-sm hover:shadow-md transition-all active:scale-95"
-          >
-            <LinkedinIcon size={16} />
-          </a>
-
-          <a
-            href={`${import.meta.env.BASE_URL}${t.hero.cvFile}`}
-            download={t.hero.cvFile}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-maroon-700 font-semibold text-xs md:text-sm border border-white shadow-sm hover:shadow-md transition-all active:scale-95"
-          >
-            <Download size={15} />
-            <span>{t.hero.cvDownload}</span>
-          </a>
-        </div>
+        {/* Center space reserved for persistent StickyNav */}
+        <div className="hidden md:block flex-1" />
       </header>
 
       {/* MAIN HERO INTERACTIVE STAGE */}

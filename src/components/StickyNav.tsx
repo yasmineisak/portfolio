@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, FolderGit2, Briefcase, Cpu, Award, Menu, X, Download, Phone, Mail } from 'lucide-react';
 import JellyRadio, { JellyRadioItemObj } from './JellyRadio';
@@ -23,24 +23,8 @@ export default function StickyNav() {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<string>('about');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [langOffset, setLangOffset] = useState(134);
   const isClicking = useRef(false);
   const clickTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Align fixed desktop language toggle 8px left of the hero LinkedIn + CV buttons
-  useLayoutEffect(() => {
-    const el = document.getElementById('hero-actions-group');
-    if (!el) return;
-    const updateOffset = () => {
-      if (el.offsetWidth > 0) {
-        setLangOffset(el.offsetWidth + 8);
-      }
-    };
-    updateOffset();
-    const observer = new ResizeObserver(updateOffset);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [t.hero.cvDownload]);
 
   const navItems: JellyRadioItemObj[] = useMemo(() => [
     { value: 'about', label: t.nav.about, icon: <User size={14} className="mr-1" /> },
@@ -121,13 +105,12 @@ export default function StickyNav() {
   return (
     <>
       {/* ======================================================== */}
-      {/* 1. DESKTOP / LAPTOP NAVBAR (Persistent JellyRadio Dock)    */}
-      {/* Kept EXACTLY the same as original for screens >= md (768px)*/}
+      {/* 1. DESKTOP / LAPTOP NAVBAR (Unified Dock)                */}
       {/* ======================================================== */}
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[95vw] pointer-events-auto hidden md:block">
-        <nav 
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[96vw] pointer-events-auto hidden md:block">
+        <nav
           aria-label={t.nav.ariaLabel}
-          className="p-1.5 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 flex items-center justify-center overflow-x-auto no-scrollbar gap-1.5 sm:gap-2"
+          className="p-1.5 pr-4 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 flex items-center justify-center overflow-x-auto no-scrollbar gap-2"
         >
           <JellyRadio
             items={navItems}
@@ -148,17 +131,23 @@ export default function StickyNav() {
             stiffness={520}
             ariaLabel={t.nav.ariaLabel}
           />
+
+          <span aria-hidden="true" className="w-px h-5 bg-white/15 shrink-0" />
+
+          <LanguageToggle variant="standalone" />
+
+          <a
+            href={`${import.meta.env.BASE_URL}${t.hero.cvFile}`}
+            download={t.hero.cvFile}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-[36px] px-4 rounded-[20px] bg-white/[0.12] hover:bg-white text-[#fde2ec] hover:text-[#661435] border border-white/20 text-[13px] font-semibold leading-none inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 active:scale-95"
+          >
+            <Download size={14} />
+            <span>{t.hero.cvDownload}</span>
+          </a>
         </nav>
       </header>
-
-      {/* Fixed Desktop Language Toggle — rendered outside Hero isolate so z-50 stays above all sections */}
-      <div className="fixed top-[22px] inset-x-0 z-50 pointer-events-none hidden md:block">
-        <div className="max-w-7xl mx-auto px-6 flex justify-end">
-          <div className="pointer-events-auto shrink-0" style={{ marginRight: langOffset }}>
-            <LanguageToggle variant="standalone" />
-          </div>
-        </div>
-      </div>
 
       {/* ======================================================== */}
       {/* 2. MOBILE PHONE NAVBAR (Hamburger format)                */}

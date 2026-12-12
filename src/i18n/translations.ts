@@ -657,7 +657,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "issuer": "Google",
           "platform": "Coursera",
           "track": "Gestion de Projet Agile",
-          "year": "Avr 2026",
+          "year": "Apr 2026",
           "badge": "Industriel",
           "image": "certificates/BDHFH3FB1Z00.png",
           "url": "https://coursera.org/verify/BDHFH3FB1Z00"
@@ -667,7 +667,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "issuer": "UC San Diego",
           "platform": "Coursera",
           "track": "Big Data & Systèmes Distribués",
-          "year": "Avr 2026",
+          "year": "Apr 2026",
           "badge": "Académique",
           "image": "certificates/BZ29049PPA3J.png",
           "url": "https://coursera.org/verify/BZ29049PPA3J"
@@ -715,10 +715,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         {
           "title": "Maîtrise de la Langue Anglaise",
           "issuer": "American Language Center",
-          "platform": "ALC Tanger",
+          "platform": "ALC Tangier",
           "track": "Communication Professionnelle",
           "year": "2024",
-          "badge": "C1 Avancé"
+          "badge": "C1 Avancé",
+          "image": "certificates/american-language-center-english-language-proficiency.png"
         }
       ]
     },
@@ -1267,7 +1268,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "platform": "ALC Tangier",
           "track": "Professional Communication",
           "year": "2024",
-          "badge": "C1 Advanced"
+          "badge": "C1 Advanced",
+          "image": "certificates/american-language-center-english-language-proficiency.png"
         }
       ]
     },

@@ -304,48 +304,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       "overviewLabel": "PRÉSENTATION DU PROJET",
       "items": [
         {
-          "title": "IT Incident Management System",
-          "type": "Projet Systèmes Distribués • 2026",
-          "tagline": "Plateforme distribuée de déclaration, affectation et suivi des incidents IT",
-          "description": "Conception et développement d’un système distribué de gestion des incidents IT basé sur 5 microservices Spring Boot indépendants (ms1-declaration, ms2-affectation, ms3-utilisateurs, ms4-equipements, ms5-notifications), chacun doté de sa propre base MySQL 8.0 isolée. Les flux passent par une API Gateway Spring Boot vers un portail React 19 + Vite, avec communication inter-services REST HTTP, documentation OpenAPI/Swagger et orchestration Docker Compose.",
-          "tags": [
-            "Java 17",
-            "Spring Boot 3",
-            "Microservices",
-            "API Gateway",
-            "MySQL 8.0",
-            "React 19",
-            "Docker",
-            "OpenAPI"
-          ],
-          "pipeline": [
-            {
-              "step": "01",
-              "name": "Portail & API Gateway",
-              "desc": "Portail web React + Vite acheminant les requêtes utilisateurs et techniciens via une API Gateway Spring Boot.",
-              "tech": "Spring Boot Gateway & React 19"
-            },
-            {
-              "step": "02",
-              "name": "Déclaration & Référentiels",
-              "desc": "Service de déclaration vérifiant les utilisateurs et équipements IT via des appels REST et bases MySQL isolées.",
-              "tech": "MS1, MS3 & MS4 (MySQL)"
-            },
-            {
-              "step": "03",
-              "name": "Affectation & Traitement",
-              "desc": "Microservice cœur gérant l’affectation aux techniciens, les transitions d’état et la résolution des incidents.",
-              "tech": "MS2 Affectation & JPA"
-            },
-            {
-              "step": "04",
-              "name": "Notifications & Déploiement",
-              "desc": "Microservice de notifications, documentation OpenAPI 3 et orchestration multi-conteneurs via Docker Compose.",
-              "tech": "MS5, Swagger & Docker"
-            }
-          ]
-        },
-        {
           "title": "AutoML Agentic Platform",
           "type": "Projet de Fin d’Année (PFA) • 2026",
           "tagline": "Plateforme AutoML conversationnelle, workflow visuel DAG & MLOps sans fuite de données",
@@ -389,40 +347,42 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         },
         {
           "title": "AuraMarket",
-          "type": "Projet de Fin d'Année • 2026",
-          "tagline": "Plateforme distribuée multi-agents & négociation intelligente",
-          "description": "Conception et développement d'une plateforme de marché autonome pilotée par l'IA cognitive et un moteur de négociation multi-agents (JADE), orchestrée via des pipelines de données massives et une architecture microservices scalable.",
+          "type": "Projet de Fin d’Année (PFA) • 2026",
+          "tagline": "Marketplace Multi-Agents Autonome avec Scoring de Confiance Flou & Pricing ML",
+          "description": "Marketplace autonome de bout en bout combinant négociation dynamique multi-agents (JADE), scoring cognitif de confiance par logique floue et intelligence tarifaire XGBoost/LightGBM. Orchestrée par du scraping Playwright, des DAGs Apache Airflow & Airbyte vers MinIO/PostgreSQL, un monitoring LLM Qwen et plus de 6 microservices conteneurisés (API Gateway, Auth, Product, Negotiation, Audit, Agents-Bridge) avec tableau de bord vendeur.",
           "tags": [
-            "JADE Framework",
-            "Apache Kafka",
+            "JADE Agents",
+            "Fuzzy Logic",
+            "XGBoost & LightGBM",
             "Apache Airflow",
-            "Airbyte",
+            "Airbyte & MinIO",
             "Microservices",
+            "Qwen LLM",
             "Docker"
           ],
           "pipeline": [
             {
               "step": "01",
-              "name": "Ingestion & ETL",
-              "desc": "Ingestion et synchronisation automatisée des flux de données hétérogènes multi-sources.",
-              "tech": "Airbyte & Airflow"
+              "name": "Scraping & ETL Lakehouse",
+              "desc": "Scraping multi-sources automatisé, connecteurs Airbyte et DAGs Apache Airflow alimentant PostgreSQL & MinIO.",
+              "tech": "Playwright, Airflow & MinIO"
             },
             {
               "step": "02",
-              "name": "Négociation Multi-Agents",
-              "desc": "Agents autonomes (acheteurs, vendeurs) négociant selon des enchères dynamiques.",
-              "tech": "JADE Framework"
+              "name": "Pricing ML & Confiance Floue",
+              "desc": "Prédiction dynamique de prix/remises via XGBoost/LightGBM couplée au scoring cognitif par logique floue.",
+              "tech": "XGBoost, LightGBM & Fuzzy Logic"
             },
             {
               "step": "03",
-              "name": "Streaming Événementiel",
-              "desc": "Communication inter-agents asynchrone et diffusion en temps réel des transactions.",
-              "tech": "Apache Kafka"
+              "name": "Négociation Multi-Agents",
+              "desc": "Agents autonomes JADE (acheteurs/vendeurs) négociant en temps réel via agents-bridge et supervision LLM Qwen.",
+              "tech": "JADE, Agents-Bridge & Qwen"
             },
             {
               "step": "04",
-              "name": "Services & Monitoring",
-              "desc": "Exposition d'APIs modulaires conteneurisées et cockpit de suivi analytique des marchés.",
+              "name": "Microservices & Cockpit Vendeur",
+              "desc": "Services conteneurisés (API Gateway, Auth, Product, Negotiation, Audit) pilotant la marketplace et le dashboard vendeur.",
               "tech": "Microservices & Docker"
             }
           ]
@@ -504,6 +464,48 @@ export const TRANSLATIONS: Record<Language, Translations> = {
               "name": "Revue Humaine & Export",
               "desc": "Cockpit Streamlit avec validation humaine non destructive et export traçable en JSON et CSV.",
               "tech": "Streamlit & JSON/CSV"
+            }
+          ]
+        },
+        {
+          "title": "IT Incident Management System",
+          "type": "Projet Systèmes Distribués • 2026",
+          "tagline": "Plateforme distribuée de déclaration, affectation et suivi des incidents IT",
+          "description": "Conception et développement d’un système distribué de gestion des incidents IT basé sur 5 microservices Spring Boot indépendants (ms1-declaration, ms2-affectation, ms3-utilisateurs, ms4-equipements, ms5-notifications), chacun doté de sa propre base MySQL 8.0 isolée. Les flux passent par une API Gateway Spring Boot vers un portail React 19 + Vite, avec communication inter-services REST HTTP, documentation OpenAPI/Swagger et orchestration Docker Compose.",
+          "tags": [
+            "Java 17",
+            "Spring Boot 3",
+            "Microservices",
+            "API Gateway",
+            "MySQL 8.0",
+            "React 19",
+            "Docker",
+            "OpenAPI"
+          ],
+          "pipeline": [
+            {
+              "step": "01",
+              "name": "Portail & API Gateway",
+              "desc": "Portail web React + Vite acheminant les requêtes utilisateurs et techniciens via une API Gateway Spring Boot.",
+              "tech": "Spring Boot Gateway & React 19"
+            },
+            {
+              "step": "02",
+              "name": "Déclaration & Référentiels",
+              "desc": "Service de déclaration vérifiant les utilisateurs et équipements IT via des appels REST et bases MySQL isolées.",
+              "tech": "MS1, MS3 & MS4 (MySQL)"
+            },
+            {
+              "step": "03",
+              "name": "Affectation & Traitement",
+              "desc": "Microservice cœur gérant l’affectation aux techniciens, les transitions d’état et la résolution des incidents.",
+              "tech": "MS2 Affectation & JPA"
+            },
+            {
+              "step": "04",
+              "name": "Notifications & Déploiement",
+              "desc": "Microservice de notifications, documentation OpenAPI 3 et orchestration multi-conteneurs via Docker Compose.",
+              "tech": "MS5, Swagger & Docker"
             }
           ]
         },
@@ -938,48 +940,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       "overviewLabel": "PROJECT OVERVIEW",
       "items": [
         {
-          "title": "IT Incident Management System",
-          "type": "Distributed Systems Project • 2026",
-          "tagline": "Microservices-based IT incident tracking, assignment & resolution platform",
-          "description": "Design and development of a distributed IT incident management system built on 5 independent Spring Boot microservices (ms1-declaration, ms2-affectation, ms3-utilisateurs, ms4-equipements, ms5-notifications), each backed by its own isolated MySQL 8.0 database. Traffic is routed through a Spring Boot API Gateway to a React 19 + Vite portal, with inter-service REST HTTP communication, OpenAPI/Swagger documentation, and Docker Compose orchestration.",
-          "tags": [
-            "Java 17",
-            "Spring Boot 3",
-            "Microservices",
-            "API Gateway",
-            "MySQL 8.0",
-            "React 19",
-            "Docker",
-            "OpenAPI"
-          ],
-          "pipeline": [
-            {
-              "step": "01",
-              "name": "Portal & API Gateway",
-              "desc": "Unified React + Vite web portal routing user and technician requests through a Spring Boot API Gateway.",
-              "tech": "Spring Boot Gateway & React 19"
-            },
-            {
-              "step": "02",
-              "name": "Incident Declaration & Assets",
-              "desc": "Incident intake service validating users and IT equipment via dedicated REST calls and isolated MySQL databases.",
-              "tech": "MS1, MS3 & MS4 (MySQL)"
-            },
-            {
-              "step": "03",
-              "name": "Assignment & Processing",
-              "desc": "Core assignment and ticket lifecycle microservice managing technician dispatch, status transitions, and resolution.",
-              "tech": "MS2 Affectation & JPA"
-            },
-            {
-              "step": "04",
-              "name": "Notifications & Deployment",
-              "desc": "Real-time alert microservice, OpenAPI 3 documentation, and multi-container Docker Compose orchestration.",
-              "tech": "MS5, Swagger & Docker"
-            }
-          ]
-        },
-        {
           "title": "AutoML Agentic Platform",
           "type": "End-of-Year Project (PFA) • 2026",
           "tagline": "Conversational AutoML platform, visual DAG workflow & leakage-free MLOps",
@@ -1023,40 +983,42 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         },
         {
           "title": "AuraMarket",
-          "type": "Capstone Project • 2026",
-          "tagline": "Distributed Multi-Agent Platform & Intelligent Negotiation",
-          "description": "Design and development of an autonomous marketplace platform driven by cognitive AI and a multi-agent negotiation engine (JADE), orchestrated via mass data pipelines and a scalable microservices architecture.",
+          "type": "End-of-Year Project (PFA) • 2026",
+          "tagline": "Autonomous Multi-Agent Marketplace with Fuzzy-Logic Trust Scoring & ML Pricing",
+          "description": "End-to-end autonomous marketplace combining JADE multi-agent dynamic price negotiation, Fuzzy-Logic cognitive trust scoring, and XGBoost/LightGBM offer intelligence. Backed by Playwright scraping, Airbyte + Apache Airflow ETL DAGs, MinIO & PostgreSQL storage, Qwen LLM monitoring, and 6+ containerized microservices (API Gateway, Auth, Product, Negotiation, Audit, Agents-Bridge) serving a dedicated Seller Offer Dashboard.",
           "tags": [
-            "JADE Framework",
-            "Apache Kafka",
+            "JADE Agents",
+            "Fuzzy Logic",
+            "XGBoost & LightGBM",
             "Apache Airflow",
-            "Airbyte",
+            "Airbyte & MinIO",
             "Microservices",
+            "Qwen LLM",
             "Docker"
           ],
           "pipeline": [
             {
               "step": "01",
-              "name": "Ingestion & ETL",
-              "desc": "Automated ingestion and synchronization of multi-source heterogeneous data streams.",
-              "tech": "Airbyte & Airflow"
+              "name": "Scraping & ETL Lakehouse",
+              "desc": "Automated multi-source product scraping, Airbyte connectors, and Apache Airflow DAGs feeding PostgreSQL & MinIO.",
+              "tech": "Playwright, Airflow & MinIO"
             },
             {
               "step": "02",
-              "name": "Multi-Agent Negotiation",
-              "desc": "Autonomous agents (buyers, sellers) negotiating through dynamic auctions.",
-              "tech": "JADE Framework"
+              "name": "ML Pricing & Fuzzy Trust",
+              "desc": "Dynamic discount & price prediction with XGBoost/LightGBM paired with Fuzzy-Logic cognitive trust scoring.",
+              "tech": "XGBoost, LightGBM & Fuzzy Logic"
             },
             {
               "step": "03",
-              "name": "Event Streaming",
-              "desc": "Asynchronous inter-agent communication and real-time transaction streaming.",
-              "tech": "Apache Kafka"
+              "name": "Multi-Agent Negotiation",
+              "desc": "Autonomous JADE buyer/seller agents negotiating real-time offers via agents-bridge and Qwen LLM monitoring.",
+              "tech": "JADE, Agents-Bridge & Qwen"
             },
             {
               "step": "04",
-              "name": "Services & Monitoring",
-              "desc": "Exposition of modular containerized APIs and market analytic tracking dashboard.",
+              "name": "Microservices & Seller Cockpit",
+              "desc": "Containerized API Gateway, Auth, Product, Negotiation & Audit services powering the marketplace and Seller Dashboard.",
               "tech": "Microservices & Docker"
             }
           ]
@@ -1138,6 +1100,48 @@ export const TRANSLATIONS: Record<Language, Translations> = {
               "name": "Human Review & Export",
               "desc": "Streamlit review interface with non-destructive human overrides and traceable JSON/CSV export.",
               "tech": "Streamlit & JSON/CSV"
+            }
+          ]
+        },
+        {
+          "title": "IT Incident Management System",
+          "type": "Distributed Systems Project • 2026",
+          "tagline": "Microservices-based IT incident tracking, assignment & resolution platform",
+          "description": "Design and development of a distributed IT incident management system built on 5 independent Spring Boot microservices (ms1-declaration, ms2-affectation, ms3-utilisateurs, ms4-equipements, ms5-notifications), each backed by its own isolated MySQL 8.0 database. Traffic is routed through a Spring Boot API Gateway to a React 19 + Vite portal, with inter-service REST HTTP communication, OpenAPI/Swagger documentation, and Docker Compose orchestration.",
+          "tags": [
+            "Java 17",
+            "Spring Boot 3",
+            "Microservices",
+            "API Gateway",
+            "MySQL 8.0",
+            "React 19",
+            "Docker",
+            "OpenAPI"
+          ],
+          "pipeline": [
+            {
+              "step": "01",
+              "name": "Portal & API Gateway",
+              "desc": "Unified React + Vite web portal routing user and technician requests through a Spring Boot API Gateway.",
+              "tech": "Spring Boot Gateway & React 19"
+            },
+            {
+              "step": "02",
+              "name": "Incident Declaration & Assets",
+              "desc": "Incident intake service validating users and IT equipment via dedicated REST calls and isolated MySQL databases.",
+              "tech": "MS1, MS3 & MS4 (MySQL)"
+            },
+            {
+              "step": "03",
+              "name": "Assignment & Processing",
+              "desc": "Core assignment and ticket lifecycle microservice managing technician dispatch, status transitions, and resolution.",
+              "tech": "MS2 Affectation & JPA"
+            },
+            {
+              "step": "04",
+              "name": "Notifications & Deployment",
+              "desc": "Real-time alert microservice, OpenAPI 3 documentation, and multi-container Docker Compose orchestration.",
+              "tech": "MS5, Swagger & Docker"
             }
           ]
         },

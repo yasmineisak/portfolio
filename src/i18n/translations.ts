@@ -299,10 +299,52 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "projects": {
       "badge": "ARCHITECTURE & INGÉNIERIE LOGICIELLE",
       "title": "Projets & Réalisations",
-      "countBadge": "6 SYSTÈMES & ARCHITECTURES",
+      "countBadge": "7 SYSTÈMES & ARCHITECTURES",
       "pipelineHeader": "PIPELINE DE FONCTIONNEMENT & ARCHITECTURE :",
       "overviewLabel": "PRÉSENTATION DU PROJET",
       "items": [
+        {
+          "title": "IT Incident Management System",
+          "type": "Projet Systèmes Distribués • 2026",
+          "tagline": "Plateforme distribuée de déclaration, affectation et suivi des incidents IT",
+          "description": "Conception et développement d’un système distribué de gestion des incidents IT basé sur 5 microservices Spring Boot indépendants (ms1-declaration, ms2-affectation, ms3-utilisateurs, ms4-equipements, ms5-notifications), chacun doté de sa propre base MySQL 8.0 isolée. Les flux passent par une API Gateway Spring Boot vers un portail React 19 + Vite, avec communication inter-services REST HTTP, documentation OpenAPI/Swagger et orchestration Docker Compose.",
+          "tags": [
+            "Java 17",
+            "Spring Boot 3",
+            "Microservices",
+            "API Gateway",
+            "MySQL 8.0",
+            "React 19",
+            "Docker",
+            "OpenAPI"
+          ],
+          "pipeline": [
+            {
+              "step": "01",
+              "name": "Portail & API Gateway",
+              "desc": "Portail web React + Vite acheminant les requêtes utilisateurs et techniciens via une API Gateway Spring Boot.",
+              "tech": "Spring Boot Gateway & React 19"
+            },
+            {
+              "step": "02",
+              "name": "Déclaration & Référentiels",
+              "desc": "Service de déclaration vérifiant les utilisateurs et équipements IT via des appels REST et bases MySQL isolées.",
+              "tech": "MS1, MS3 & MS4 (MySQL)"
+            },
+            {
+              "step": "03",
+              "name": "Affectation & Traitement",
+              "desc": "Microservice cœur gérant l’affectation aux techniciens, les transitions d’état et la résolution des incidents.",
+              "tech": "MS2 Affectation & JPA"
+            },
+            {
+              "step": "04",
+              "name": "Notifications & Déploiement",
+              "desc": "Microservice de notifications, documentation OpenAPI 3 et orchestration multi-conteneurs via Docker Compose.",
+              "tech": "MS5, Swagger & Docker"
+            }
+          ]
+        },
         {
           "title": "AutoML Agentic Platform",
           "type": "Projet de Fin d’Année (PFA) • 2026",
@@ -891,10 +933,52 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "projects": {
       "badge": "ARCHITECTURE & SOFTWARE ENGINEERING",
       "title": "Projects & Achievements",
-      "countBadge": "6 SYSTEMS & ARCHITECTURES",
+      "countBadge": "7 SYSTEMS & ARCHITECTURES",
       "pipelineHeader": "OPERATIONAL PIPELINE & ARCHITECTURE:",
       "overviewLabel": "PROJECT OVERVIEW",
       "items": [
+        {
+          "title": "IT Incident Management System",
+          "type": "Distributed Systems Project • 2026",
+          "tagline": "Microservices-based IT incident tracking, assignment & resolution platform",
+          "description": "Design and development of a distributed IT incident management system built on 5 independent Spring Boot microservices (ms1-declaration, ms2-affectation, ms3-utilisateurs, ms4-equipements, ms5-notifications), each backed by its own isolated MySQL 8.0 database. Traffic is routed through a Spring Boot API Gateway to a React 19 + Vite portal, with inter-service REST HTTP communication, OpenAPI/Swagger documentation, and Docker Compose orchestration.",
+          "tags": [
+            "Java 17",
+            "Spring Boot 3",
+            "Microservices",
+            "API Gateway",
+            "MySQL 8.0",
+            "React 19",
+            "Docker",
+            "OpenAPI"
+          ],
+          "pipeline": [
+            {
+              "step": "01",
+              "name": "Portal & API Gateway",
+              "desc": "Unified React + Vite web portal routing user and technician requests through a Spring Boot API Gateway.",
+              "tech": "Spring Boot Gateway & React 19"
+            },
+            {
+              "step": "02",
+              "name": "Incident Declaration & Assets",
+              "desc": "Incident intake service validating users and IT equipment via dedicated REST calls and isolated MySQL databases.",
+              "tech": "MS1, MS3 & MS4 (MySQL)"
+            },
+            {
+              "step": "03",
+              "name": "Assignment & Processing",
+              "desc": "Core assignment and ticket lifecycle microservice managing technician dispatch, status transitions, and resolution.",
+              "tech": "MS2 Affectation & JPA"
+            },
+            {
+              "step": "04",
+              "name": "Notifications & Deployment",
+              "desc": "Real-time alert microservice, OpenAPI 3 documentation, and multi-container Docker Compose orchestration.",
+              "tech": "MS5, Swagger & Docker"
+            }
+          ]
+        },
         {
           "title": "AutoML Agentic Platform",
           "type": "End-of-Year Project (PFA) • 2026",

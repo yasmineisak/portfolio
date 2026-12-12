@@ -250,25 +250,8 @@ export default function InteractiveHero() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75vw] max-w-[950px] h-[75vh] max-h-[750px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.95)_0%,rgba(250,237,240,0.8)_35%,rgba(215,142,160,0.35)_65%,transparent_80%)] rounded-full blur-[30px]" />
       </div>
 
-      {/* TOP NAVIGATION (Area: Minimal navigation and brand name) */}
-      <header className="relative z-30 w-full px-5 lg:px-8 py-4 sm:py-5 hidden md:flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2 group shrink-0 whitespace-nowrap">
-          <div className="w-9 h-9 rounded-xl bg-white/80 backdrop-blur-md border border-white shadow-md flex items-center justify-center font-bold text-maroon-700 tracking-wider text-base group-hover:scale-105 transition-transform">
-            YI
-          </div>
-          <div>
-            <span className="font-semibold text-white/95 text-base tracking-tight block">
-              Yasmine Isakrouhen
-            </span>
-            <span className="text-[11px] font-medium text-roseDust-200 tracking-widest uppercase block">
-              Portfolio
-            </span>
-          </div>
-        </a>
-
-        {/* Center space reserved for persistent StickyNav */}
-        <div className="hidden md:block flex-1" />
-      </header>
+      {/* Top spacer on desktop where fixed StickyNav + brand sit */}
+      <div className="hidden md:block h-16" />
 
       {/* MAIN HERO INTERACTIVE STAGE */}
       <div

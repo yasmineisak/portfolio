@@ -252,7 +252,7 @@ export default function InteractiveHero() {
 
       {/* TOP NAVIGATION (Area: Minimal navigation and brand name) */}
       <header className="relative z-30 w-full max-w-7xl mx-auto px-6 py-4 sm:py-5 hidden md:flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2 group">
+        <a href="#" className="flex items-center gap-2 group shrink-0 whitespace-nowrap">
           <div className="w-9 h-9 rounded-xl bg-white/80 backdrop-blur-md border border-white shadow-md flex items-center justify-center font-bold text-maroon-700 tracking-wider text-base group-hover:scale-105 transition-transform">
             YI
           </div>

@@ -299,7 +299,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "projects": {
       "badge": "ARCHITECTURE & INGÉNIERIE LOGICIELLE",
       "title": "Projets & Réalisations",
-      "countBadge": "7 SYSTÈMES & ARCHITECTURES",
+      "countBadge": "6 SYSTÈMES & ARCHITECTURES",
       "pipelineHeader": "PIPELINE DE FONCTIONNEMENT & ARCHITECTURE :",
       "overviewLabel": "PRÉSENTATION DU PROJET",
       "items": [
@@ -506,46 +506,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
               "name": "Notifications & Déploiement",
               "desc": "Microservice de notifications, documentation OpenAPI 3 et orchestration multi-conteneurs via Docker Compose.",
               "tech": "MS5, Swagger & Docker"
-            }
-          ]
-        },
-        {
-          "title": "Assistant Documentaire Intelligent",
-          "type": "Projet Académique",
-          "tagline": "Système de Question-Réponse Augmenté par Récupération (RAG)",
-          "description": "Conception d'un système RAG exploitant des LLM open-source pour l'interrogation sémantique de bases documentaires d'entreprise, articulé autour de pipelines de vectorisation et de recherche textuelle avancées.",
-          "tags": [
-            "Architecture RAG",
-            "LLM Open-Source",
-            "LangChain",
-            "ChromaDB",
-            "Hugging Face",
-            "Embeddings"
-          ],
-          "pipeline": [
-            {
-              "step": "01",
-              "name": "Ingestion & Chunking",
-              "desc": "Extraction textuelle multi-formats (PDF, Word, MD) et découpage sémantique contextuel.",
-              "tech": "Document Loaders"
-            },
-            {
-              "step": "02",
-              "name": "Vectorisation Sémantique",
-              "desc": "Génération d'embeddings denses et indexation vectorielle haute performance.",
-              "tech": "Hugging Face & ChromaDB"
-            },
-            {
-              "step": "03",
-              "name": "Recherche & Récupération",
-              "desc": "Recherche par similarité cosinus avec re-ranking contextuel des passages pertinents.",
-              "tech": "LangChain Retriever"
-            },
-            {
-              "step": "04",
-              "name": "Génération Augmentée",
-              "desc": "Synthèse de réponses précises sourcées sans hallucination par LLM avec citations.",
-              "tech": "LLM Open-Source"
             }
           ]
         },
@@ -935,7 +895,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "projects": {
       "badge": "ARCHITECTURE & SOFTWARE ENGINEERING",
       "title": "Projects & Achievements",
-      "countBadge": "7 SYSTEMS & ARCHITECTURES",
+      "countBadge": "6 SYSTEMS & ARCHITECTURES",
       "pipelineHeader": "OPERATIONAL PIPELINE & ARCHITECTURE:",
       "overviewLabel": "PROJECT OVERVIEW",
       "items": [
@@ -1142,46 +1102,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
               "name": "Notifications & Deployment",
               "desc": "Real-time alert microservice, OpenAPI 3 documentation, and multi-container Docker Compose orchestration.",
               "tech": "MS5, Swagger & Docker"
-            }
-          ]
-        },
-        {
-          "title": "Intelligent Document Assistant",
-          "type": "Academic Project",
-          "tagline": "Retrieval-Augmented Generation (RAG) Question-Answering System",
-          "description": "Design of a RAG system leveraging open-source LLMs for semantic querying of enterprise document repositories, built around advanced vectorization and text search pipelines.",
-          "tags": [
-            "RAG Architecture",
-            "Open-Source LLMs",
-            "LangChain",
-            "ChromaDB",
-            "Hugging Face",
-            "Embeddings"
-          ],
-          "pipeline": [
-            {
-              "step": "01",
-              "name": "Ingestion & Chunking",
-              "desc": "Multi-format text extraction (PDF, Word, MD) and contextual semantic chunking.",
-              "tech": "Document Loaders"
-            },
-            {
-              "step": "02",
-              "name": "Semantic Vectorization",
-              "desc": "Dense embedding generation and high-performance vector indexing.",
-              "tech": "Hugging Face & ChromaDB"
-            },
-            {
-              "step": "03",
-              "name": "Search & Retrieval",
-              "desc": "Cosine similarity search with contextual re-ranking of relevant passages.",
-              "tech": "LangChain Retriever"
-            },
-            {
-              "step": "04",
-              "name": "Augmented Generation",
-              "desc": "Accurate, grounded response synthesis with zero-hallucination source citations.",
-              "tech": "Open-Source LLMs"
             }
           ]
         },

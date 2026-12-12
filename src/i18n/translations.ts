@@ -299,10 +299,52 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "projects": {
       "badge": "ARCHITECTURE & INGÉNIERIE LOGICIELLE",
       "title": "Projets & Réalisations",
-      "countBadge": "5 SYSTÈMES & ARCHITECTURES",
+      "countBadge": "6 SYSTÈMES & ARCHITECTURES",
       "pipelineHeader": "PIPELINE DE FONCTIONNEMENT & ARCHITECTURE :",
       "overviewLabel": "PRÉSENTATION DU PROJET",
       "items": [
+        {
+          "title": "AutoML Agentic Platform",
+          "type": "Projet de Fin d’Année (PFA) • 2026",
+          "tagline": "Plateforme AutoML conversationnelle, workflow visuel DAG & MLOps sans fuite de données",
+          "description": "Conception d’une plateforme AutoML modulaire combinant un assistant IA agentique, un éditeur visuel de workflows (WorkflowSpec à 8 types de nœuds) et un moteur d’exécution MLOps. L’architecture sépare ingestion/profilage (E1), entraînement/tuning et registre MLflow (E2), planification LLM avec politique d’approbation sécurisée (E3) et orchestration DAG (E4), en garantissant l’absence de fuite de données par construction.",
+          "tags": [
+            "Python",
+            "Agentic AI",
+            "MLflow",
+            "AutoML",
+            "DAG Workflows",
+            "Docker",
+            "REST API",
+            "MLOps"
+          ],
+          "pipeline": [
+            {
+              "step": "01",
+              "name": "Ingestion & Profilage",
+              "desc": "Import de datasets, profilage statistique, découpage déterministe train/val/test et spécification de prétraitement sans fuite.",
+              "tech": "SplitVersion & PreprocessSpec"
+            },
+            {
+              "step": "02",
+              "name": "Planification Agentique",
+              "desc": "Traduction de l’objectif utilisateur (GoalSpec) en un graphe WorkflowSpec versionné avec validation des approbations côté serveur.",
+              "tech": "LLMClient & Policy Engine"
+            },
+            {
+              "step": "03",
+              "name": "Orchestration Visuelle DAG",
+              "desc": "Validation structurelle du graphe, suivi d’état des nœuds et point d’exécution unique (POST /executions).",
+              "tech": "WorkflowSpec DAG (8 Nœuds)"
+            },
+            {
+              "step": "04",
+              "name": "Entraînement & MLOps",
+              "desc": "Entraînement et tuning isolés par pli, comparaison de runs dans MLflow, registre de modèles et export reproductible.",
+              "tech": "MLflow & Inference API"
+            }
+          ]
+        },
         {
           "title": "AuraMarket",
           "type": "Projet de Fin d'Année • 2026",
@@ -849,10 +891,52 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "projects": {
       "badge": "ARCHITECTURE & SOFTWARE ENGINEERING",
       "title": "Projects & Achievements",
-      "countBadge": "5 SYSTEMS & ARCHITECTURES",
+      "countBadge": "6 SYSTEMS & ARCHITECTURES",
       "pipelineHeader": "OPERATIONAL PIPELINE & ARCHITECTURE:",
       "overviewLabel": "PROJECT OVERVIEW",
       "items": [
+        {
+          "title": "AutoML Agentic Platform",
+          "type": "End-of-Year Project (PFA) • 2026",
+          "tagline": "Conversational AutoML platform, visual DAG workflow & leakage-free MLOps",
+          "description": "Design of a modular AutoML platform combining an agentic AI assistant, a visual workflow editor (WorkflowSpec with 8 node types), and an MLOps execution engine. The architecture separates data ingestion/profiling (E1), model training/tuning and MLflow registry (E2), LLM planning with server-side approval policies (E3), and DAG orchestration (E4), enforcing zero data leakage by construction via deterministic splits and fold-isolated fitting.",
+          "tags": [
+            "Python",
+            "Agentic AI",
+            "MLflow",
+            "AutoML",
+            "DAG Workflows",
+            "Docker",
+            "REST API",
+            "MLOps"
+          ],
+          "pipeline": [
+            {
+              "step": "01",
+              "name": "Data Intelligence & Splitting",
+              "desc": "Dataset import, statistical profiling, deterministic train/val/test splitting, and leakage-free preprocessing specification.",
+              "tech": "SplitVersion & PreprocessSpec"
+            },
+            {
+              "step": "02",
+              "name": "Agentic Planning & Policy",
+              "desc": "Translates natural-language user goals (GoalSpec) into a versioned WorkflowSpec graph with server-side approval checks.",
+              "tech": "LLMClient & Policy Engine"
+            },
+            {
+              "step": "03",
+              "name": "Visual Workflow Orchestration",
+              "desc": "Structural graph validation, node-level state tracking, and unified execution gateway (POST /executions).",
+              "tech": "WorkflowSpec DAG (8 Nodes)"
+            },
+            {
+              "step": "04",
+              "name": "Training, Registry & MLOps",
+              "desc": "Fold-isolated model training and tuning, MLflow run comparison, model registry, and reproducible inference export.",
+              "tech": "MLflow & Inference API"
+            }
+          ]
+        },
         {
           "title": "AuraMarket",
           "type": "Capstone Project • 2026",

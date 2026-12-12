@@ -107,48 +107,46 @@ export default function StickyNav() {
       {/* ======================================================== */}
       {/* 1. DESKTOP / LAPTOP NAVBAR (Unified Dock)                */}
       {/* ======================================================== */}
-      <header className="fixed top-3 inset-x-0 z-50 pointer-events-none hidden md:block">
-        <div className="max-w-7xl mx-auto px-6 flex justify-end">
-          <nav
-            aria-label={t.nav.ariaLabel}
-            className="pointer-events-auto max-w-full p-1.5 pr-4 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 flex items-center justify-center overflow-x-auto no-scrollbar gap-2"
+      <header className="fixed top-3 md:right-4 xl:right-auto xl:left-1/2 xl:-translate-x-1/2 z-50 max-w-[96vw] pointer-events-auto hidden md:block">
+        <nav
+          aria-label={t.nav.ariaLabel}
+          className="p-1.5 pr-4 rounded-full bg-[#2a0715]/85 hover:bg-[#2a0715]/95 backdrop-blur-2xl border border-white/20 shadow-2xl shadow-black/50 transition-all duration-300 flex items-center justify-center overflow-x-auto no-scrollbar gap-2"
+        >
+          <JellyRadio
+            items={navItems}
+            value={activeTab}
+            onChange={handleTabChange}
+            chipColor="rgba(255, 255, 255, 0.12)"
+            activeColor="#ffffff"
+            textColor="#fde2ec"
+            activeTextColor="#661435"
+            size="md"
+            gap={6}
+            radius={20}
+            swell={0.16}
+            barge={4}
+            shrink={0.04}
+            jelly={0.8}
+            bounce={0.22}
+            stiffness={520}
+            ariaLabel={t.nav.ariaLabel}
+          />
+
+          <span aria-hidden="true" className="w-px h-5 bg-white/15 shrink-0" />
+
+          <LanguageToggle variant="standalone" />
+
+          <a
+            href={`${import.meta.env.BASE_URL}${t.hero.cvFile}`}
+            download={t.hero.cvFile}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-[36px] px-4 rounded-[20px] bg-white/[0.12] hover:bg-white text-[#fde2ec] hover:text-[#661435] border border-white/20 text-[13px] font-semibold leading-none inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 active:scale-95"
           >
-            <JellyRadio
-              items={navItems}
-              value={activeTab}
-              onChange={handleTabChange}
-              chipColor="rgba(255, 255, 255, 0.12)"
-              activeColor="#ffffff"
-              textColor="#fde2ec"
-              activeTextColor="#661435"
-              size="md"
-              gap={6}
-              radius={20}
-              swell={0.16}
-              barge={4}
-              shrink={0.04}
-              jelly={0.8}
-              bounce={0.22}
-              stiffness={520}
-              ariaLabel={t.nav.ariaLabel}
-            />
-
-            <span aria-hidden="true" className="w-px h-5 bg-white/15 shrink-0" />
-
-            <LanguageToggle variant="standalone" />
-
-            <a
-              href={`${import.meta.env.BASE_URL}${t.hero.cvFile}`}
-              download={t.hero.cvFile}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="h-[36px] px-4 rounded-[20px] bg-white/[0.12] hover:bg-white text-[#fde2ec] hover:text-[#661435] border border-white/20 text-[13px] font-semibold leading-none inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-200 active:scale-95"
-            >
-              <Download size={14} />
-              <span>{t.hero.cvDownload}</span>
-            </a>
-          </nav>
-        </div>
+            <Download size={14} />
+            <span>{t.hero.cvDownload}</span>
+          </a>
+        </nav>
       </header>
 
       {/* ======================================================== */}

@@ -513,7 +513,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "title": "SentimentAI",
           "type": "Projet TALN / MLOps • 2026",
           "tagline": "Analyse de sentiment multilingue des avis clients (EN, FR, Darija/Arabe) avec Jumeau Numérique & MLOps",
-          "description": "Plateforme complète d'analyse de sentiment multilingue classant les avis clients en anglais, français et darija/arabe (positif, négatif, neutre) avec score de confiance. Compare TF-IDF + LinearSVC (0,804 F1 macro), Régression Logistique (0,781) et XLM-RoBERTa affiné (0,862 F1 macro, 0,860 d'accuracy sur 84 423 avis dédupliqués), servis via FastAPI, PostgreSQL 16, JWT/RBAC, dashboard Streamlit avec Jumeau Numérique, pipelines DVC, registre MLflow et Docker Compose.",
+          "description": "Plateforme complète d'analyse de sentiment multilingue classant les avis clients en anglais, français et darija/arabe (positif, négatif, neutre) avec score de confiance. Compare TF-IDF + LinearSVC, Régression Logistique et XLM-RoBERTa affiné, servis via FastAPI, PostgreSQL 16, JWT/RBAC, dashboard Streamlit avec Jumeau Numérique, pipelines DVC, registre MLflow et Docker Compose.",
           "tags": [
             "Python",
             "XLM-RoBERTa",
@@ -535,7 +535,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
             {
               "step": "02",
               "name": "Entraînement & MLflow",
-              "desc": "Entraînement de TF-IDF + LinearSVC, Régression Logistique et XLM-RoBERTa affiné (0,862 F1 macro) suivi sous MLflow.",
+              "desc": "Entraînement de TF-IDF + LinearSVC, Régression Logistique et XLM-RoBERTa affiné suivi sous MLflow.",
               "tech": "XLM-RoBERTa & MLflow"
             },
             {
@@ -1152,7 +1152,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           "title": "SentimentAI",
           "type": "NLP & MLOps Project • 2026",
           "tagline": "Multilingual customer review sentiment analysis (EN, FR, Darija/Arabic) with Digital Twin & MLOps",
-          "description": "End-to-end multilingual sentiment analysis platform classifying customer reviews in English, French, and Darija/Arabic (positive, negative, neutral) with confidence scores. Benchmarks TF-IDF + LinearSVC (0.804 Macro F1), Logistic Regression (0.781), and fine-tuned XLM-RoBERTa (0.862 Macro F1, 0.860 accuracy on 84,423 deduplicated reviews) served via FastAPI with PostgreSQL 16, JWT/RBAC, a Streamlit Digital Twin dashboard, DVC pipelines, MLflow registry, and Docker Compose.",
+          "description": "End-to-end multilingual sentiment analysis platform classifying customer reviews in English, French, and Darija/Arabic (positive, negative, neutral) with confidence scores. Benchmarks TF-IDF + LinearSVC, Logistic Regression, and fine-tuned XLM-RoBERTa Macro  served via FastAPI with PostgreSQL 16, JWT/RBAC, a Streamlit Digital Twin dashboard, DVC pipelines, MLflow registry, and Docker Compose.",
           "tags": [
             "Python",
             "XLM-RoBERTa",
@@ -1174,7 +1174,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
             {
               "step": "02",
               "name": "Model Training & MLflow",
-              "desc": "Trains TF-IDF + LinearSVC, Logistic Regression, and fine-tuned XLM-RoBERTa (0.862 Macro F1) with MLflow tracking.",
+              "desc": "Trains TF-IDF + LinearSVC, Logistic Regression, and fine-tuned XLM-RoBERTa  with MLflow tracking.",
               "tech": "XLM-RoBERTa & MLflow"
             },
             {

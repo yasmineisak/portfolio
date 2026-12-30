@@ -7,10 +7,10 @@ import { useLanguage } from '../context/LanguageContext';
 
 function LinkedinIcon({ size = 15, className = "" }: { size?: number; className?: string }) {
   return (
-    <svg 
-      width={size} 
-      height={size} 
-      viewBox="0 0 24 24" 
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
       fill="currentColor"
       className={className}
     >
@@ -273,11 +273,10 @@ export default function StickyNav() {
                           handleTabChange(item.value);
                           setIsMenuOpen(false);
                         }}
-                        className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold transition-all ${
-                          isActive
-                            ? 'bg-white text-maroon-900 shadow-md scale-[1.01]'
-                            : 'text-roseDust-100 hover:bg-white/10 active:bg-white/15'
-                        }`}
+                        className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold transition-all ${isActive
+                          ? 'bg-white text-maroon-900 shadow-md scale-[1.01]'
+                          : 'text-roseDust-100 hover:bg-white/10 active:bg-white/15'
+                          }`}
                       >
                         <div className="flex items-center gap-3">
                           <span className={isActive ? 'text-maroon-700' : 'text-roseDust-300'}>

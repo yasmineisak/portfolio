@@ -299,7 +299,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "projects": {
       "badge": "ARCHITECTURE & INGÉNIERIE LOGICIELLE",
       "title": "Projets & Réalisations",
-      "countBadge": "6 SYSTÈMES & ARCHITECTURES",
+      "countBadge": "7 SYSTÈMES & ARCHITECTURES",
       "pipelineHeader": "PIPELINE DE FONCTIONNEMENT & ARCHITECTURE :",
       "overviewLabel": "PRÉSENTATION DU PROJET",
       "items": [
@@ -506,6 +506,49 @@ export const TRANSLATIONS: Record<Language, Translations> = {
               "name": "Notifications & Déploiement",
               "desc": "Microservice de notifications, documentation OpenAPI 3 et orchestration multi-conteneurs via Docker Compose.",
               "tech": "MS5, Swagger & Docker"
+            }
+          ]
+        },
+        {
+          "title": "SentimentAI",
+          "type": "Projet TALN / MLOps • 2026",
+          "tagline": "Analyse de sentiment multilingue des avis clients (EN, FR, Darija/Arabe) avec Jumeau Numérique & MLOps",
+          "description": "Plateforme complète d'analyse de sentiment multilingue classant les avis clients en anglais, français et darija/arabe (positif, négatif, neutre) avec score de confiance. Compare TF-IDF + LinearSVC (0,804 F1 macro), Régression Logistique (0,781) et XLM-RoBERTa affiné (0,862 F1 macro, 0,860 d'accuracy sur 84 423 avis dédupliqués), servis via FastAPI, PostgreSQL 16, JWT/RBAC, dashboard Streamlit avec Jumeau Numérique, pipelines DVC, registre MLflow et Docker Compose.",
+          "tags": [
+            "Python",
+            "XLM-RoBERTa",
+            "PyTorch",
+            "Scikit-learn",
+            "FastAPI",
+            "PostgreSQL 16",
+            "Streamlit",
+            "DVC & MLflow",
+            "Docker"
+          ],
+          "pipeline": [
+            {
+              "step": "01",
+              "name": "Données Multilingues & DVC",
+              "desc": "Corpus Kaggle EN/FR et darija/arabe avec prétraitement normalize() partagé, splits dédupliqués et versionnage DVC.",
+              "tech": "DVC & Pandas"
+            },
+            {
+              "step": "02",
+              "name": "Entraînement & MLflow",
+              "desc": "Entraînement de TF-IDF + LinearSVC, Régression Logistique et XLM-RoBERTa affiné (0,862 F1 macro) suivi sous MLflow.",
+              "tech": "XLM-RoBERTa & MLflow"
+            },
+            {
+              "step": "03",
+              "name": "API FastAPI & Stockage RBAC",
+              "desc": "Chargement multi-modèles au démarrage (/sentiment/compare), auth JWT/bcrypt, SQLAlchemy 2 et persistance PostgreSQL 16.",
+              "tech": "FastAPI & PostgreSQL"
+            },
+            {
+              "step": "04",
+              "name": "Streamlit & Jumeau Numérique",
+              "desc": "Interface interactive pour prédiction unitaire/CSV/JSON, statistiques, jumeau numérique, historique et déploiement CI/CD.",
+              "tech": "Streamlit & Docker"
             }
           ]
         },
@@ -895,7 +938,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     "projects": {
       "badge": "ARCHITECTURE & SOFTWARE ENGINEERING",
       "title": "Projects & Achievements",
-      "countBadge": "6 SYSTEMS & ARCHITECTURES",
+      "countBadge": "7 SYSTEMS & ARCHITECTURES",
       "pipelineHeader": "OPERATIONAL PIPELINE & ARCHITECTURE:",
       "overviewLabel": "PROJECT OVERVIEW",
       "items": [
@@ -1102,6 +1145,49 @@ export const TRANSLATIONS: Record<Language, Translations> = {
               "name": "Notifications & Deployment",
               "desc": "Real-time alert microservice, OpenAPI 3 documentation, and multi-container Docker Compose orchestration.",
               "tech": "MS5, Swagger & Docker"
+            }
+          ]
+        },
+        {
+          "title": "SentimentAI",
+          "type": "NLP & MLOps Project • 2026",
+          "tagline": "Multilingual customer review sentiment analysis (EN, FR, Darija/Arabic) with Digital Twin & MLOps",
+          "description": "End-to-end multilingual sentiment analysis platform classifying customer reviews in English, French, and Darija/Arabic (positive, negative, neutral) with confidence scores. Benchmarks TF-IDF + LinearSVC (0.804 Macro F1), Logistic Regression (0.781), and fine-tuned XLM-RoBERTa (0.862 Macro F1, 0.860 accuracy on 84,423 deduplicated reviews) served via FastAPI with PostgreSQL 16, JWT/RBAC, a Streamlit Digital Twin dashboard, DVC pipelines, MLflow registry, and Docker Compose.",
+          "tags": [
+            "Python",
+            "XLM-RoBERTa",
+            "PyTorch",
+            "Scikit-learn",
+            "FastAPI",
+            "PostgreSQL 16",
+            "Streamlit",
+            "DVC & MLflow",
+            "Docker"
+          ],
+          "pipeline": [
+            {
+              "step": "01",
+              "name": "Multilingual Data & DVC",
+              "desc": "Kaggle EN/FR and Darija/Arabic corpus with shared normalize() preprocessing, deduplicated splits, and DVC versioning.",
+              "tech": "DVC & Pandas"
+            },
+            {
+              "step": "02",
+              "name": "Model Training & MLflow",
+              "desc": "Trains TF-IDF + LinearSVC, Logistic Regression, and fine-tuned XLM-RoBERTa (0.862 Macro F1) with MLflow tracking.",
+              "tech": "XLM-RoBERTa & MLflow"
+            },
+            {
+              "step": "03",
+              "name": "FastAPI & Role-Based Storage",
+              "desc": "All models loaded at startup with /sentiment/compare, JWT/bcrypt auth, SQLAlchemy 2, and PostgreSQL 16 persistence.",
+              "tech": "FastAPI & PostgreSQL"
+            },
+            {
+              "step": "04",
+              "name": "Streamlit & Digital Twin",
+              "desc": "Interactive UI for single/CSV/JSON batch inference, statistics, Digital Twin analytics, history, and CI/CD deployment.",
+              "tech": "Streamlit & Docker"
             }
           ]
         },

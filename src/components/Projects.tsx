@@ -9,6 +9,7 @@ import {
   FileText,
   Eye,
   FileSearch,
+  MessageSquareText,
   ArrowRight,
   CheckCircle2,
   LucideIcon,
@@ -59,6 +60,11 @@ const PROJECT_CONFIGS = [
     icon: FileText,
     gradient: "from-rose-500/20 via-maroon-800/10 to-transparent",
     glow: "rgba(244, 63, 94, 0.3)",
+  },
+  {
+    icon: MessageSquareText,
+    gradient: "from-maroon-600/25 via-rose-500/10 to-transparent",
+    glow: "rgba(140, 45, 86, 0.35)",
   },
 ];
 
